@@ -1,0 +1,48 @@
+rules {
+    rule id="1040907" { // acas plugin ID
+        name "VBA Macros not digitally signed must be blocked in Excel"
+        severity "high"
+
+        fix {
+            risk "low"
+
+            registry {
+                hive "hkcu"
+                path #"software\policies\Microsoft\office\16.0\excel\security"#
+                value_name "vbawarnings"
+                value 3
+                value_type "DWord"
+            }
+            
+        }
+
+        references {
+            plugin_id "1040907" // acas plugin ID
+            stig "MS Office 365 ProPlus" // disa_benchmark
+            stig_rule "V-223311" // vuln id
+        }
+
+        notes ""
+    }
+
+    rule id="1234" {
+        name "Must trust DOD certs"
+        severity "low"
+
+        fix {
+            risk "low"
+
+            command {
+                cmd "Do a thing"
+            }   
+        }
+
+        references {
+            plugin_id ""
+            stig ""
+            stig_rule ""
+        }
+    }
+
+    
+}
