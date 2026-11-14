@@ -10,7 +10,6 @@ from fix_it_py.modules.join_data import match_findings
 from fix_it_py.modules.models import Severity
 from fix_it_py.modules.rules_loader import RuleEngine
 
-
 app = typer.Typer(no_args_is_help=True)
 
 ExportArg = Annotated[
