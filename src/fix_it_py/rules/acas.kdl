@@ -5,7 +5,6 @@ rules {
 
         fix {
             risk "low"
-
             registry {
                 hive "hkcu"
                 path #"software\policies\Microsoft\office\16.0\excel\security"#
@@ -13,7 +12,6 @@ rules {
                 value 3
                 value_type "DWord"
             }
-            
         }
 
         references {
@@ -28,13 +26,11 @@ rules {
     rule id="1234" {
         name "Must trust DOD certs"
         severity "low"
-
         fix {
             risk "low"
-
             command {
                 cmd "Do a thing"
-            }   
+            }
         }
 
         references {
@@ -43,6 +39,4 @@ rules {
             stig_rule ""
         }
     }
-
-    
 }
