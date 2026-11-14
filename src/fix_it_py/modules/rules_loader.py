@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 class RegistryFix(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    hive: str
+    hive: Literal["HKCU", "HKLM"]
     path: str
     value_name: str
     value: Any
@@ -150,10 +150,3 @@ class RuleEngine:
 
     def __len__(self):
         return len(self.rules)
-
-
-####### BIG CHANGES
-# Created separate models: RegistryFix, CommandFix, and a container Fix.
-# Updated node_to_dict() to look for nested nodes (registry {} or command {}) instead of a type field.
-# Simplified Fix model — it now contains the actual fix data directly under the correct key.
-# Updated RuleEngine slightly for cleanliness.

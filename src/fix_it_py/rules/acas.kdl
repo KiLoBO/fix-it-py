@@ -6,7 +6,7 @@ rules {
         fix {
             risk "low"
             registry {
-                hive "hkcu"
+                hive "HKCU"
                 path #"software\policies\Microsoft\office\16.0\excel\security"#
                 value_name "vbawarnings"
                 value 3
