@@ -34,7 +34,7 @@ rules {
         }
 
         references {
-            plugin_id ""
+            plugin_id "1234"
             stig ""
             stig_rule ""
         }

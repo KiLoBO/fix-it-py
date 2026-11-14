@@ -3,7 +3,9 @@ from pathlib import Path
 from typing import Any, Literal
 
 import rkdl
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, ValidationError
+
+from fix_it_py.modules.models import Severity
 
 
 class RegistryFix(BaseModel):
@@ -13,12 +15,16 @@ class RegistryFix(BaseModel):
     path: str
     value_name: str
     value: Any
-    value_type: Literal["DWord", "QWord", "String", "ExpandString", "MultiString", "Binary"]
+    value_type: Literal[
+        "DWord", "QWord", "String", "ExpandString", "MultiString", "Binary"
+    ]
+
 
 class CommandFix(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     cmd: str
+
 
 class Fix(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -27,19 +33,21 @@ class Fix(BaseModel):
     registry: RegistryFix | None = None
     command: CommandFix | None = None
 
+
 class References(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    plugin_id: str | None = None
+    plugin_id: int | None = None
     stig: str | None = None
     stig_rule: str | None = None
 
-class Rule(BaseModel):
-    model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
-    id: str = Field(alias="id")
+class Rule(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: int
     name: str
-    severity: Literal["low", "medium", "high"]
+    severity: Severity
     category: str | None = None
     description: str | None = None
     notes: str | None = None
@@ -48,22 +56,27 @@ class Rule(BaseModel):
     references: References | None = None
 
 
-def load_rules(path: str | Path) -> list[Rule]:
-    """Load rules from a KDL file."""
+class RuleError(BaseModel):
+    rule_id: str
+    message: str
+
+
+def load_rules(path: str | Path) -> tuple[list[Rule], list[RuleError]]:
     doc: rkdl.Document = rkdl.load(path)
     rules: list[Rule] = []
+    errors: list[RuleError] = []
 
     for rule_node in iter_rules(doc):
         try:
-            rule_dict = node_to_dict(rule_node)
-            rule = Rule.model_validate(rule_dict)
-            rules.append(rule)
-        except Exception as e:  # noqa: BLE001
-            rule_id = prop(rule_node, "id") or "unknown"
-            print(f"⚠️  Failed to parse rule {rule_id}: {e}")
+            rules.append(Rule.model_validate(node_to_dict(rule_node)))
+        except ValidationError as e:
+            errors.append(
+                RuleError(
+                    rule_id=str(prop(rule_node, "id") or "unknown"), message=str(e)
+                )
+            )
 
-    print(f"✅ Loaded {len(rules)} rules from {path}")
-    return rules
+    return rules, errors
 
 
 def iter_rules(doc: rkdl.Document) -> Iterator[rkdl.Node]:
@@ -131,22 +144,27 @@ def node_to_dict(node: rkdl.Node) -> dict:
         else None,
     }
 
+
 class RuleEngine:
     def __init__(self, rules_file: str | Path):
         self.rules_file = Path(rules_file)
-        self.rules: list[Rule] = load_rules(self.rules_file)
-        self.by_id: dict[str, Rule] = {rule.id: rule for rule in self.rules}
+        self.rules, self.errors = load_rules(self.rules_file)
+        self.by_id: dict[int, Rule] = {}
+        for rule in self.rules:
+            if rule.id in self.by_id:
+                raise ValueError(f"Duplicate rule id {rule.id} in {self.rules_file}")
+            self.by_id[rule.id] = rule
 
-    def get_by_id(self, rule_id: str | int) -> Rule | None:
-        return self.by_id.get(str(rule_id))
+    def get_by_id(self, rule_id: int) -> Rule | None:
+        return self.by_id.get(rule_id)
 
-    def find(self, severity: str | None = None) -> list[Rule]:
-        if not severity:
-            return self.rules
+    def find(self, severity: Severity | None = None) -> list[Rule]:
+        if severity is None:
+            return list(self.rules)
         return [r for r in self.rules if r.severity == severity]
 
     def get_high_severity(self) -> list[Rule]:
-        return self.find("high")
+        return self.find(Severity.high)
 
     def __len__(self):
         return len(self.rules)

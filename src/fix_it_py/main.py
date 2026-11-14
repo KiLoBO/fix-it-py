@@ -1,9 +1,10 @@
 from importlib.resources import files
 
-from fix_it_py.modules.excel_loader import VulnEngine
 from fix_it_py.modules.rules_loader import RuleEngine
 
 RULES = files("fix_it_py") / "rules"
+
+
 def main() -> None:
     engine = RuleEngine(str(RULES / "acas.kdl"))
     # rule = engine.find("high") # read with rule[0]
@@ -23,10 +24,11 @@ def main() -> None:
             print("Fix Type: Command")
             print(f"    Path: {i.fix.command.cmd}")
 
-    ve = VulnEngine("acas_dummy.xlsx")
-    vulns = ve.get_all()
-    for v in vulns:
-        print(f"Plugin ID: {v.plugin_id}")
+    # ve = VulnEngine("acas_dummy.xlsx")
+    # vulns = ve.get_all()
+    # for v in vulns:
+    #     print(f"Plugin ID: {v.plugin_id}")
+
 
 if __name__ == "__main__":
     main()
