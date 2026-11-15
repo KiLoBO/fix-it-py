@@ -150,7 +150,6 @@ def fix(
     export: ExportArg,
     severity: SeverityOpt = None,
     rules: RulesOpt = None,
-    fix_all: Annotated[bool , typer.Option(help="Apply fixes after confirmation")] = False,
 ) -> None:
     print("\n[bold]--- PLAN ---")
     plan(export=export, severity=severity, rules=rules)
