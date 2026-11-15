@@ -46,7 +46,7 @@ def _read_export(path: Path) -> pd.DataFrame:
 
 
 def load_findings(acas_export: str | Path) -> list[Finding]:
-    """Load findings from ACAS export"""
+    """Load findings from ACAS export (csv or excel)"""
     df = _read_export(Path(acas_export)).rename(columns=COLUMN_MAP)
 
     missing = set(Finding.model_fields) - DERIVED_FIELDS - set(df.columns)
