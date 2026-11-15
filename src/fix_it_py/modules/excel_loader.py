@@ -29,6 +29,11 @@ COLUMN_MAP = {
     "NetBIOS Name": "netbios",
 }
 
+DERIVED_FIELDS = {
+    "hostname",
+    "stig_id",
+}
+
 
 def _read_export(path: Path) -> pd.DataFrame:
     match path.suffix.lower():
@@ -44,10 +49,10 @@ def load_findings(acas_export: str | Path) -> list[Finding]:
     """Load findings from ACAS export"""
     df = _read_export(Path(acas_export)).rename(columns=COLUMN_MAP)
 
-    missing = set(Finding.model_fields) - {"hostname"} - set(df.columns)
+    missing = set(Finding.model_fields) - DERIVED_FIELDS - set(df.columns)
     if missing:
         raise ValueError(
-            f"Export is missing expected columns: {sorted(missing)}."
+            f"Export is missing expected columns: {sorted(missing)}. "
             f"Found: {sorted(df.columns)}"
         )
     df["severity"] = df["severity"].str.lower()
