@@ -19,7 +19,7 @@ dependencies = [
 
 [project.scripts]
 # fix-it-py = "fix_it_py.main:main"
-fix-it-py = "fix_it_py.cli:app"
+fix-it-cli = "fix_it_py.cli:app"
 
 [tool.poe.tasks]
 sort    = "ruff check --select I --fix ."
