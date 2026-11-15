@@ -28,6 +28,7 @@ COLUMN_MAP = {
     "NetBIOS Name": "netbios",
 }
 
+
 def _read_export(path: Path) -> pd.DataFrame:
     match path.suffix.lower():
         case ".csv":
@@ -36,6 +37,7 @@ def _read_export(path: Path) -> pd.DataFrame:
             return pd.read_excel(path)
         case _:
             raise ValueError(f"Unsupported export format: {path.suffix}")
+
 
 def load_findings(acas_export: str | Path) -> list[Finding]:
     """Load findings from ACAS export"""

@@ -6,3 +6,9 @@ Intention is to use ACAS exports.
 
 # TODO/IDEAS
 - [ ] Emphasize VPN IP ranges
+
+# Project cleanup
+- `uv run poe sort` sort imports
+- `uv run poe format` ruff auto format
+- `uv run poe lint` ruff linting
+- `uv run poe tidy` run sort then format
