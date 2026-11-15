@@ -39,6 +39,27 @@ def _print_finding(f: Finding) -> None:
     typer.echo(f"{f.severity:<8} {f.ip!s:<15} {f.hostname or '-':<15} {name}")
 
 
+def _print_remediations(match) -> None:
+    for rem in match.remediations:
+        rule, fix = rem.rule, rem.rule.fix
+        typer.secho(
+            f"\n[{rule.severity}] {rule.id} {rule.name} (risk: {fix.risk})", bold=True
+        )
+        if fix.registry is not None:
+            r = fix.registry
+            if r.hive == "HKCU":
+                typer.echo(
+                    f"    registry: {r.hive}\\ <- SID -> \\{r.path} {r.value_name}={r.value} ({r.value_type})"
+                )
+            else:
+                typer.echo(
+                    f"    registry: {r.hive}\\{r.path} {r.value_name}={r.value} ({r.value_type})"
+                )
+        elif fix.command is not None:
+            typer.echo(f"    command: {fix.command.cmd}")
+        typer.echo(f"    hosts ({len(rem.hosts)}): {', '.join(rem.hosts)}")
+
+
 @app.command()
 def findings(
     export: ExportArg,
@@ -84,24 +105,26 @@ def plan(
     results = VulnEngine(export).get_all(severity=severity)
     match = match_findings(results, _load_rules(rules))
 
-    for rem in match.remediations:
-        rule, fix = rem.rule, rem.rule.fix
-        typer.secho(
-            f"\n[{rule.severity}] {rule.id} {rule.name} (risk: {fix.risk})", bold=True
-        )
-        if fix.registry is not None:
-            r = fix.registry
-            if r.hive == "HKCU":
-                typer.echo(
-                    f"    registry: {r.hive}\\ <- SID -> \\{r.path} {r.value_name}={r.value} ({r.value_type})"
-                )
-            else:
-                typer.echo(
-                    f"    registry: {r.hive}\\{r.path} {r.value_name}={r.value} ({r.value_type})"
-                )
-        elif fix.command is not None:
-            typer.echo(f"    command: {fix.command.cmd}")
-        typer.echo(f"    hosts ({len(rem.hosts)}): {', '.join(rem.hosts)}")
+    _print_remediations(match)
+
+    # for rem in match.remediations:
+    #     rule, fix = rem.rule, rem.rule.fix
+    #     typer.secho(
+    #         f"\n[{rule.severity}] {rule.id} {rule.name} (risk: {fix.risk})", bold=True
+    #     )
+    #     if fix.registry is not None:
+    #         r = fix.registry
+    #         if r.hive == "HKCU":
+    #             typer.echo(
+    #                 f"    registry: {r.hive}\\ <- SID -> \\{r.path} {r.value_name}={r.value} ({r.value_type})"
+    #             )
+    #         else:
+    #             typer.echo(
+    #                 f"    registry: {r.hive}\\{r.path} {r.value_name}={r.value} ({r.value_type})"
+    #             )
+    #     elif fix.command is not None:
+    #         typer.echo(f"    command: {fix.command.cmd}")
+    #     typer.echo(f"    hosts ({len(rem.hosts)}): {', '.join(rem.hosts)}")
 
 
 @app.command(help="Check external rule file.")
@@ -121,3 +144,17 @@ def checkRules(
     if dump:
         print("\n[bold]Dumping rules...")
         print(rules.find())
+
+@app.command(help="Fix matched rules after accepting plan.")
+def fix(
+    export: ExportArg,
+    severity: SeverityOpt = None,
+    rules: RulesOpt = None,
+    fix_all: Annotated[bool , typer.Option(help="Apply fixes after confirmation")] = False,
+) -> None:
+    print("\n[bold]--- PLAN ---")
+    plan(export=export, severity=severity, rules=rules)
+
+    a = typer.confirm("\nApply fixes?")
+    if not a:
+        raise typer.Abort()
