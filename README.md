@@ -6,6 +6,8 @@ Intention is to use ACAS exports.
 
 # TODO/IDEAS
 - [ ] Emphasize VPN IP ranges
+- [ ] Need to see if there is a better way of identifying each Rule/ACAS finding. ACAS plugin IDs may change periodically. Could use vuln-id, maybe the STIG ID (WN10-CC-000180)
+- [ ] verify ACAS export fields
 
 # Project cleanup
 - `uv run poe sort` sort imports
