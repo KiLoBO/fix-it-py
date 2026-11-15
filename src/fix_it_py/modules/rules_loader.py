@@ -43,6 +43,8 @@ class References(BaseModel):
 
 
 class Rule(BaseModel):
+    """1 entire rule from the KDL file. Includes all attributes."""
+
     model_config = ConfigDict(extra="forbid")
 
     id: int

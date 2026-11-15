@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
+from rich import print
 
 from fix_it_py.modules.excel_loader import Finding, VulnEngine
 from fix_it_py.modules.join_data import match_findings
@@ -71,3 +72,52 @@ def summary(export: ExportArg, rules: RulesOpt = None) -> None:
     match = match_findings(results, _load_rules(rules))
     fixable = len(results) - len(match.unmatched)
     typer.echo(f"\n{fixable} of {len(results)} fixable ({match.coverage:.0%})")
+
+
+@app.command()
+def plan(
+    export: ExportArg,
+    severity: SeverityOpt = None,
+    rules: RulesOpt = None,
+) -> None:
+    """Show which fixes would be applied to which hosts. Runs nothing"""
+    results = VulnEngine(export).get_all(severity=severity)
+    match = match_findings(results, _load_rules(rules))
+
+    for rem in match.remediations:
+        rule, fix = rem.rule, rem.rule.fix
+        typer.secho(
+            f"\n[{rule.severity}] {rule.id} {rule.name} (risk: {fix.risk})", bold=True
+        )
+        if fix.registry is not None:
+            r = fix.registry
+            if r.hive == "HKCU":
+                typer.echo(
+                    f"    registry: {r.hive}\\ <- SID -> \\{r.path} {r.value_name}={r.value} ({r.value_type})"
+                )
+            else:
+                typer.echo(
+                    f"    registry: {r.hive}\\{r.path} {r.value_name}={r.value} ({r.value_type})"
+                )
+        elif fix.command is not None:
+            typer.echo(f"    command: {fix.command.cmd}")
+        typer.echo(f"    hosts ({len(rem.hosts)}): {', '.join(rem.hosts)}")
+
+
+@app.command(help="Check external rule file.")
+def checkRules(
+    rule_file: RulesOpt = None,
+    dump: Annotated[bool, typer.Option(help="Dump rules")] = False,
+) -> None:
+    if rule_file is None:
+        print("\n[bold yellow]No Rules file provided, checking bundled rules.")
+        rules = _load_rules(None)
+    else:
+        rules = _load_rules(rule_file)
+
+    print(f"\n[bold]Successfully loaded {len(rules)} rule(s).")
+    print(f"[bold]Encountered {len(rules.errors)} error(s).")
+
+    if dump:
+        print("\n[bold]Dumping rules...")
+        print(rules.find())

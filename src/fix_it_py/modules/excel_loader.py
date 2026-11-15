@@ -28,10 +28,25 @@ COLUMN_MAP = {
     "NetBIOS Name": "netbios",
 }
 
+def _read_export(path: Path) -> pd.DataFrame:
+    match path.suffix.lower():
+        case ".csv":
+            return pd.read_csv(path, encoding="utf-8-sig")
+        case ".xlsx":
+            return pd.read_excel(path)
+        case _:
+            raise ValueError(f"Unsupported export format: {path.suffix}")
 
 def load_findings(acas_export: str | Path) -> list[Finding]:
     """Load findings from ACAS export"""
-    df = pd.read_excel(acas_export).rename(columns=COLUMN_MAP)
+    df = _read_export(Path(acas_export)).rename(columns=COLUMN_MAP)
+
+    missing = set(Finding.model_fields) - {"hostname"} - set(df.columns)
+    if missing:
+        raise ValueError(
+            f"Export is missing expected columns: {sorted(missing)}."
+            f"Found: {sorted(df.columns)}"
+        )
     df["severity"] = df["severity"].str.lower()
     df["netbios"] = df["netbios"].fillna("")
     df["hostname"] = df["netbios"].str.split("\\").str[-1]
