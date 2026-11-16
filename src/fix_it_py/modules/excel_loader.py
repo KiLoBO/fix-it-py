@@ -12,6 +12,7 @@ class Finding(BaseModel):
 
     plugin_id: int
     plugin_name: str
+    plugin_trimmed: str
     stig_id: str
     severity: Severity
     ip: IPv4Address
@@ -31,6 +32,7 @@ COLUMN_MAP = {
 
 DERIVED_FIELDS = {
     "hostname",
+    "plugin_trimmed",
     "stig_id",
 }
 
@@ -58,7 +60,8 @@ def load_findings(acas_export: str | Path) -> list[Finding]:
     df["severity"] = df["severity"].str.lower()
     df["netbios"] = df["netbios"].fillna("")
     df["hostname"] = df["netbios"].str.split("\\").str[-1]
-    df["stig_id"] = df["plugin_name"].str.split(" - ", n=1).str[0]
+    df["plugin_trimmed"] = df["plugin_name"].str.split(" - ", n=1).str[1]
+    df["stig_id"] = df["plugin_name"].str.split(" - ", n=1).str[0].str.split(":", n=1).str[1]
 
     records = df[list(Finding.model_fields)].to_dict("records")
     return _FINDINGS.validate_python(records)

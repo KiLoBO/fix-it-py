@@ -35,8 +35,9 @@ def _load_rules(rules: Path | None) -> RuleEngine:
 
 
 def _print_finding(f: Finding) -> None:
-    name = f.plugin_name[:60]
-    typer.echo(f"{f.severity:<8} {f.ip!s:<15} {f.hostname or '-':<15} {name}")
+    name = f.plugin_trimmed[:60]
+    stig_id = f.stig_id[:60]
+    typer.echo(f"{f.severity:<8} {f.ip!s:<15} {f.hostname or '-':<15} {name} {stig_id}")
 
 
 def _print_remediations(match) -> None:
