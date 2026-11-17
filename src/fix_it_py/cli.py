@@ -1,16 +1,20 @@
 from collections import Counter
 from importlib.resources import files
+from ipaddress import IPv4Address
 from pathlib import Path
 from typing import Annotated
 
 import typer
 from rich import print
+from rich.console import Console
+from rich.table import Table
 
 from fix_it_py.modules.excel_loader import Finding, VulnEngine
 from fix_it_py.modules.join_data import match_findings
 from fix_it_py.modules.models import Severity
 from fix_it_py.modules.rules_loader import RuleEngine
 
+console = Console()
 app = typer.Typer(no_args_is_help=True)
 
 ExportArg = Annotated[
@@ -24,7 +28,30 @@ RulesOpt = Annotated[
     Path | None,
     typer.Option(exists=True, dir_okay=False, help="Rules file (default: bundled)"),
 ]
-
+IpOpt = Annotated[
+    IPv4Address | None,
+    typer.Option(help="Show findings on a specified IP address"),
+]
+HostnameOpt = Annotated[
+    str | None, 
+    typer.Option(help="Show findings on a specific hostname"),
+]
+RuleTitleOpt = Annotated[
+    str | None, 
+    typer.Option(help="Filter findings by a FULL rule title (e.g. All Wi-Fi Direct adapters must be disabled on the system.)"),
+]
+StigIdOpt = Annotated[
+    str | None,
+    typer.Option(help="Filter findings by a FULL STIG id (e.g. WIN11-SO-000280)"),
+]
+RuleIdOpt = Annotated[
+    str | None,
+    typer.Option(help="Filter findings by a FULL rule ID (e.g. SV-253476r1210304_rule)"),
+]
+StigNameOpt = Annotated[
+    str | None,
+    typer.Option(help="Filter findings by a FULL STIG name (e.g. Microsoft_Windows_11_STIG)"),
+]
 
 def _load_rules(rules: Path | None) -> RuleEngine:
     path = rules or Path(str(files("fix_it_py").joinpath("rules/acas.kdl")))
@@ -34,10 +61,11 @@ def _load_rules(rules: Path | None) -> RuleEngine:
     return engine
 
 
-def _print_finding(f: Finding) -> None:
-    name = f.plugin_trimmed[:60]
+def _print_finding(f: Finding, t: Table) -> None:
+    # name = f.rule_title[:60]
     stig_id = f.stig_id[:60]
-    typer.echo(f"{f.severity:<8} {f.ip!s:<15} {f.hostname or '-':<15} {name} {stig_id}")
+    # typer.echo(f"{f.severity:<8} {f.ip!s:<15} {f.hostname or '-':<15} {name} {stig_id}")
+    t.add_row(f"{f.severity}", f"{f.ip}", f"{f.hostname}", f"{f.rule_title}", f"{stig_id}", f"{f.rule_id}", f"{f.stig_name}")
 
 
 def _print_remediations(match) -> None:
@@ -64,20 +92,31 @@ def _print_remediations(match) -> None:
 @app.command()
 def findings(
     export: ExportArg,
-    severity: SeverityOpt = None,
     fixable: Annotated[bool, typer.Option(help="Only show fixable findings")] = False,
     rules: RulesOpt = None,
+    severity: SeverityOpt = None,
+    ip: IpOpt = None,
+    hostname: HostnameOpt = None,
+    rule_title: RuleTitleOpt = None,
+    stig_id: StigIdOpt = None,
+    rule_id: RuleIdOpt = None,
+    stig_name: StigNameOpt = None,
+
 ) -> None:
     """List findings from an ACAS export"""
 
-    results = VulnEngine(export).get_all(severity=severity)
+    results = VulnEngine(export).get_all(severity=severity, ip=ip, hostname=hostname, rule_title=rule_title, stig_id=stig_id, rule_id=rule_id, stig_name=stig_name)
 
     if fixable:
         match = match_findings(results, _load_rules(rules))
         results = [f for r in match.remediations for f in r.findings]
 
+    table = Table("Severity", "IP", "Hostname", "Plugin Title", "STIG ID", "Rule ID", "STIG Name")
+
     for f in results:
-        _print_finding(f)
+        _print_finding(f, table)
+
+    console.print(table)
 
 
 @app.command()
@@ -107,25 +146,6 @@ def plan(
     match = match_findings(results, _load_rules(rules))
 
     _print_remediations(match)
-
-    # for rem in match.remediations:
-    #     rule, fix = rem.rule, rem.rule.fix
-    #     typer.secho(
-    #         f"\n[{rule.severity}] {rule.id} {rule.name} (risk: {fix.risk})", bold=True
-    #     )
-    #     if fix.registry is not None:
-    #         r = fix.registry
-    #         if r.hive == "HKCU":
-    #             typer.echo(
-    #                 f"    registry: {r.hive}\\ <- SID -> \\{r.path} {r.value_name}={r.value} ({r.value_type})"
-    #             )
-    #         else:
-    #             typer.echo(
-    #                 f"    registry: {r.hive}\\{r.path} {r.value_name}={r.value} ({r.value_type})"
-    #             )
-    #     elif fix.command is not None:
-    #         typer.echo(f"    command: {fix.command.cmd}")
-    #     typer.echo(f"    hosts ({len(rem.hosts)}): {', '.join(rem.hosts)}")
 
 
 @app.command(help="Check external rule file.")
