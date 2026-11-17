@@ -34,7 +34,7 @@ IpOpt = Annotated[
 ]
 HostnameOpt = Annotated[
     str | None, 
-    typer.Option(help="Show findings on a specific hostname"),
+    typer.Option(help="Show findings on a specified hostname"),
 ]
 RuleTitleOpt = Annotated[
     str | None, 
@@ -102,7 +102,7 @@ def findings(
     stig_name: StigNameOpt = None,
 
 ) -> None:
-    """List findings from an ACAS export"""
+    """List findings from an ACAS export."""
 
     results = VulnEngine(export).get_all(severity=severity, ip=ip, hostname=hostname, rule_title=rule_title, stig_id=stig_id, rule_id=rule_id, stig_name=stig_name)
 
