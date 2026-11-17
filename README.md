@@ -9,6 +9,7 @@ Intention is to use ACAS exports.
 - [ ] Need to see if there is a better way of identifying each Rule/ACAS finding. ACAS plugin IDs may change periodically. Could use vuln-id, maybe the STIG ID (WN10-CC-000180)
 - [x] verify ACAS export fields
 - [x] allow include directive in rule files
+- [ ] Modify in usre HKCU/HKLM scripts to accept args and report back
 
 # Project cleanup
 - `uv run poe sort` sort imports
