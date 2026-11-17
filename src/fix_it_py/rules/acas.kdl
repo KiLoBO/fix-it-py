@@ -1,3 +1,5 @@
+include "m365.kdl"
+
 rules {
     rule id="1040907" { // acas plugin ID
         name "VBA Macros not digitally signed must be blocked in Excel"

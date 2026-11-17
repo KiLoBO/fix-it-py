@@ -1,0 +1,25 @@
+rules {
+    rule id="104096" { // acas plugin ID
+        name "Trusted Locations on the network must be disabled in Excel."
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\excel\security\trusted locations"#
+                value_name "AllowNetworkLocations"
+                value 0
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id "1040907" // acas plugin ID
+            stig "MS Office 365 ProPlus" // disa_benchmark
+            stig_rule "V-223311" // vuln id
+        }
+
+        notes ""
+    }
+}

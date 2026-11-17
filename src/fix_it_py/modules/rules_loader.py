@@ -62,19 +62,103 @@ class RuleError(BaseModel):
     rule_id: str
     message: str
 
+def iter_includes(doc: rkdl.Document) -> Iterator[rkdl.Node]:
+    """Yield all `include` nodes, both at top level and inside `rules{}`."""
+    yield from doc.iter("include")
 
-def load_rules(path: str | Path) -> tuple[list[Rule], list[RuleError]]:
-    doc: rkdl.Document = rkdl.load(path)
+    rules_container = doc.get("rules")
+    if rules_container is not None and rules_container.children is not None:
+        for child in rules_container.children:
+            if child.name == "include":
+                yield child
+
+def resolve_include(current_file: Path, include_node: rkdl.Node) -> Path | None:
+    """Resolve include path relative to the currrent file."""
+    path_str: str | None = None
+
+    if include_node.args:
+        path_str = str(include_node.args[0])
+    else:
+        path_str = prop(include_node, "path") or prop(include_node, "file")
+    
+    if not isinstance(path_str, str) or not path_str.strip():
+        return None
+
+    include_path = Path(path_str.strip())
+    if not include_path.is_absolute():
+        include_path = (current_file.parent / include_path).resolve()
+    else:
+        include_path = include_path.resolve()
+
+    return include_path
+
+
+# def load_rules(path: str | Path) -> tuple[list[Rule], list[RuleError]]:
+#     doc: rkdl.Document = rkdl.load(path)
+#     rules: list[Rule] = []
+#     errors: list[RuleError] = []
+
+#     for rule_node in iter_rules(doc):
+#         try:
+#             rules.append(Rule.model_validate(node_to_dict(rule_node)))
+#         except ValidationError as e:
+#             errors.append(
+#                 RuleError(
+#                     rule_id=str(prop(rule_node, "id") or "unknown"), message=str(e)
+#                 )
+#             )
+
+#     return rules, errors
+
+def load_rules(
+    path: str | Path, *, _seen: set[Path] | None = None
+) -> tuple[list[Rule], list[RuleError]]:
+    """Load rules from a KDL file, supporting recursive includes."""
+    path = Path(path).resolve()
+    if _seen is None:
+        _seen = set()
+    if path in _seen:
+        return [], [
+            RuleError(
+                rule_id="include",
+                message=f"Circular include detected for: {path}",
+            )
+        ]
+    _seen.add(path)
+
+    try:
+        doc: rkdl.Document = rkdl.load(path)
+    except Exception as e:  # noqa: BLE001
+        return [], [RuleError(rule_id="file", message=f"Failed to load {path}: {e}")]
+
     rules: list[Rule] = []
     errors: list[RuleError] = []
 
+    # Process includes (both top-level and inside rules {})
+    for include_node in iter_includes(doc):
+        include_path = resolve_include(path, include_node)
+        if include_path is None:
+            errors.append(
+                RuleError(
+                    rule_id="include",
+                    message=f"Invalid include path in {path}",
+                )
+            )
+            continue
+
+        sub_rules, sub_errors = load_rules(include_path, _seen=_seen)
+        rules.extend(sub_rules)
+        errors.extend(sub_errors)
+
+    # Then load rules defined in this file
     for rule_node in iter_rules(doc):
         try:
             rules.append(Rule.model_validate(node_to_dict(rule_node)))
         except ValidationError as e:
             errors.append(
                 RuleError(
-                    rule_id=str(prop(rule_node, "id") or "unknown"), message=str(e)
+                    rule_id=str(prop(rule_node, "id") or "unknown"),
+                    message=str(e),
                 )
             )
 
