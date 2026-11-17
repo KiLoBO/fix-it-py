@@ -1,5 +1,5 @@
 rules {
-    rule id="104096" { // acas plugin ID
+    rule id="1040969" { // acas plugin ID
         name "Trusted Locations on the network must be disabled in Excel."
         severity "high"
 
