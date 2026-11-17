@@ -57,36 +57,35 @@ def _load_rules(rules: Path | None) -> RuleEngine:
     path = rules or Path(str(files("fix_it_py").joinpath("rules/acas.kdl")))
     engine = RuleEngine(path)
     for err in engine.errors:
-        typer.secho(f"Skipped rule {err.rule_id}: {err.message}", fg="yellow", err=True)
+        # typer.secho(f"Skipped rule {err.rule_id}: {err.message}", fg="yellow", err=True)
+        print(f"[bold red]\nSkipped rule {err.rule_id}: {err.message}")
     return engine
 
 
 def _print_finding(f: Finding, t: Table) -> None:
-    # name = f.rule_title[:60]
+
     stig_id = f.stig_id[:60]
-    # typer.echo(f"{f.severity:<8} {f.ip!s:<15} {f.hostname or '-':<15} {name} {stig_id}")
+
     t.add_row(f"{f.severity}", f"{f.ip}", f"{f.hostname}", f"{f.rule_title}", f"{stig_id}", f"{f.rule_id}", f"{f.stig_name}")
 
 
 def _print_remediations(match) -> None:
     for rem in match.remediations:
         rule, fix = rem.rule, rem.rule.fix
-        typer.secho(
-            f"\n[{rule.severity}] {rule.id} {rule.name} (risk: {fix.risk})", bold=True
-        )
+
+        print(f"[bold]\n[{rule.severity}] {rule.id} {rule.name} (risk: {fix.risk})")
+
         if fix.registry is not None:
             r = fix.registry
             if r.hive == "HKCU":
-                typer.echo(
-                    f"    registry: {r.hive}\\ <- SID -> \\{r.path} {r.value_name}={r.value} ({r.value_type})"
-                )
+                print(f"    registry: {r.hive}\\ <- SID -> \\{r.path} {r.value_name}={r.value} ({r.value_type})")
+                
             else:
-                typer.echo(
-                    f"    registry: {r.hive}\\{r.path} {r.value_name}={r.value} ({r.value_type})"
-                )
+                print(f"    registry: {r.hive}\\{r.path} {r.value_name}={r.value} ({r.value_type})")
+                
         elif fix.command is not None:
-            typer.echo(f"    command: {fix.command.cmd}")
-        typer.echo(f"    hosts ({len(rem.hosts)}): {', '.join(rem.hosts)}")
+            print(f"    command: {fix.command.cmd}")
+        print(f"    hosts ({len(rem.hosts)}): {', '.join(rem.hosts)}")
 
 
 @app.command()
@@ -127,12 +126,12 @@ def summary(export: ExportArg, rules: RulesOpt = None) -> None:
 
     for sev in Severity:
         if counts[sev]:
-            typer.echo(f"{sev:<8} {counts[sev]}")
-    typer.echo(f"{'total':<8} {len(results)}")
+            print(f"{sev:<8} {counts[sev]}")
+    print(f"{'total':<8} {len(results)}")        
 
     match = match_findings(results, _load_rules(rules))
     fixable = len(results) - len(match.unmatched)
-    typer.echo(f"\n{fixable} of {len(results)} fixable ({match.coverage:.0%})")
+    print(f"\n{fixable} of {len(results)} fixable ({match.coverage:.0%})")
 
 
 @app.command()
