@@ -54,7 +54,7 @@ StigNameOpt = Annotated[
 ]
 
 def _load_rules(rules: Path | None) -> RuleEngine:
-    path = rules or Path(str(files("fix_it_py").joinpath("rules/acas.kdl")))
+    path = rules or Path(str(files("fix_it_py").joinpath("rules/base.kdl")))
     engine = RuleEngine(path)
     for err in engine.errors:
         # typer.secho(f"Skipped rule {err.rule_id}: {err.message}", fg="yellow", err=True)

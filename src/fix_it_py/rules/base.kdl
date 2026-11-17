@@ -1,0 +1,20 @@
+include "m365.kdl"
+
+rules {
+    rule id="1234" {
+        name "Must trust DOD certs"
+        severity "low"
+        fix {
+            risk "low"
+            command {
+                cmd "Do a thing"
+            }
+        }
+
+        references {
+            plugin_id "1234"
+            stig ""
+            stig_rule ""
+        }
+    }
+}
