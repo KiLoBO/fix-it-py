@@ -598,11 +598,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Internet Explorer\Feeds"#
+                value_name "DisableEnclosureDownload"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -622,11 +622,19 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\Windows Search"#
+                value_name "AllowIndexingEncryptedStoresOrItems"
+                value 0
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKLM"
+                path #"Software\Microsoft\Policymanager\current\device\search"#
+                value_name "AllowIndexingEncryptedStoresOrItems"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -646,11 +654,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\Installer"#
+                value_name "EnableUserControl"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -670,11 +678,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\Installer"#
+                value_name "AlwaysInstallElevated"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -694,11 +702,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"#
+                value_name "DisableAutomaticRestartSignOn"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -711,30 +719,6 @@ rules {
         notes ""
     }
 
-    rule id="WN11-CC-000326" {
-        name "PowerShell script block logging must be enabled on Windows 11"
-        severity "high"
-
-        fix {
-            risk "low"
-            registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
-            }
-        }
-
-        references {
-            plugin_id 1037266
-            stig "Microsoft Windows 11"
-            stig_rule "SV-253414r958422_rule"
-        }
-
-        notes ""
-    }
-
     rule id="WN11-CC-000330" {
         name "The Windows Remote Management (WinRM) client must not use Basic authentication"
         severity "high"
@@ -742,11 +726,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\WinRM\Client"#
+                value_name "AllowBasic"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -766,11 +750,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\WinRM\Client"#
+                value_name "AllowUnencryptedTraffic"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -790,11 +774,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\WinRM\Service"#
+                value_name "AllowBasic"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -814,11 +798,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\WinRM\Service"#
+                value_name "AllowUnencryptedTraffic"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -838,11 +822,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\WinRM\Service"#
+                value_name "DisableRunAs"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -862,11 +846,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\WinRM\Client"#
+                value_name "AllowDigest"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -886,11 +870,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\AppPrivacy"#
+                value_name "LetAppsActivateWithVoiceAboveLock"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -910,11 +894,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"Software\Policies\Microsoft\Windows\System"#
+                value_name "AllowDomainPINLogon"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -934,11 +918,19 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\WindowsInkWorkspace"#
+                value_name "AllowWindowsInkWorkspace"
+                value 1
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Microsoft\PolicyManager\current\device\WindowsInkWorkspace"#
+                value_name "AllowWindowsInkWorkspace"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -951,30 +943,6 @@ rules {
         notes ""
     }
 
-    rule id="WN11-CC-000391" {
-        name "Internet Explorer must be disabled for Windows 11"
-        severity "high"
-
-        fix {
-            risk "low"
-            registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
-            }
-        }
-
-        references {
-            plugin_id 1037416
-            stig "Microsoft Windows 11"
-            stig_rule "SV-256893r958552_rule"
-        }
-
-        notes ""
-    }
-
     rule id="WN11-EP-000310" {
         name "Windows 11 Kernel (Direct Memory Access) DMA Protection must be enabled"
         severity "high"
@@ -982,11 +950,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"Software\Policies\Microsoft\Windows\Kernel DMA Protection"#
+                value_name "DeviceEnumerationPolicy"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1005,12 +973,16 @@ rules {
 
         fix {
             risk "low"
-            registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+            command {
+                cmd #"& 'C:\Program Files\DoD-PKE\InstallRoot\InstallRoot.exe' --update --silent | Out-Null"#
+            }
+
+            command {
+                cmd #"& 'C:\Program Files\DoD-PKE\InstallRoot\InstallRoot.exe' --insert --store JAVA --group DoD --storepath "C:\Program Files (x86)\Java\jre-1.8\lib\security\cacerts" --silent | Out-Null"#
+            }
+
+            command {
+                cmd #"& 'C:\Program Files\DoD-PKE\InstallRoot\InstallRoot.exe' --insert --silent | Out-Null"#
             }
         }
 
@@ -1029,12 +1001,16 @@ rules {
 
         fix {
             risk "low"
-            registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+            command {
+                cmd #"& 'C:\Program Files\DoD-PKE\InstallRoot\InstallRoot.exe' --update --silent | Out-Null"#
+            }
+
+            command {
+                cmd #"& 'C:\Program Files\DoD-PKE\InstallRoot\InstallRoot.exe' --insert --store JAVA --group DoD --storepath "C:\Program Files (x86)\Java\jre-1.8\lib\security\cacerts" --silent | Out-Null"#
+            }
+
+            command {
+                cmd #"& 'C:\Program Files\DoD-PKE\InstallRoot\InstallRoot.exe' --insert --silent | Out-Null"#
             }
         }
 
@@ -1054,11 +1030,19 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKLM"
+                path #"SYSTEM\CurrentControlSet\Control\Lsa\FIPSAlgorithmPolicy"#
+                value_name "Enabled"
+                value 1
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Microsoft\PolicyManager\current\device\Cryptography!AllowFipsAlgorithmPolicy_ProviderSet"#
+                value_name "Enabled"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -1071,30 +1055,6 @@ rules {
         notes ""
     }
 
-    rule id="WN11-SO-000280" {
-        name "Passwords for enabled local Administrator accounts must be changed at least every 60 days"
-        severity "high"
-
-        fix {
-            risk "low"
-            registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
-            }
-        }
-
-        references {
-            plugin_id 1043853
-            stig "Microsoft Windows 11"
-            stig_rule "SV-253476r1210304_rule"
-        }
-
-        notes ""
-    }
-
     rule id="WN11-UC-000015" {
         name "Toast notifications to the lock screen must be turned off"
         severity "high"
@@ -1102,11 +1062,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications"#
+                value_name "NoToastApplicationNotificationOnLockScreen"
+                value 1
+                value_type "DWord"
             }
         }
 
