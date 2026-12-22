@@ -11,10 +11,14 @@ from fix_it_py.modules.excel_loader import Finding
 from fix_it_py.modules.join_data import Remediation
 from fix_it_py.modules.models import Severity
 from fix_it_py.modules.remediator import (
+    CommandScriptResponse,
     HiveName,
     RegistryScriptResponse,
+    build_command_payload,
     build_hive_payload,
+    get_cmd_script_path,
     get_ps_script_path,
+    invoke_command_script,
     invoke_registry_script,
 )
 from fix_it_py.modules.rules_loader import CommandFix, Fix, RegistryFix, Rule
@@ -304,4 +308,128 @@ def test_hklm_single_param_mode_json_structure() -> None:
     assert validated.hive == "HKLM"
     assert validated.results[0].rule_id == "WN11-SO-000280"
     assert validated.results[0].sid is None
+    assert validated.results[0].status == "unreachable"
+
+
+def test_build_command_payload_preserves_step_order_per_host() -> None:
+    rule_multi_cmd = Rule(
+        id="WN11-PK-000015",
+        name="Multi-step InstallRoot",
+        severity=Severity.high,
+        fix=Fix(
+            risk="low",
+            command=[
+                CommandFix(cmd="step-one"),
+                CommandFix(cmd="step-two"),
+                CommandFix(cmd="step-three"),
+            ],
+        ),
+    )
+
+    rems = [
+        Remediation(
+            rule=rule_multi_cmd,
+            findings=(
+                _make_finding("WN11-PK-000015", "HOSTA"),
+                _make_finding("WN11-PK-000015", "HOSTA"),
+            ),
+        )
+    ]
+
+    payload = build_command_payload(rems)
+    assert len(payload["targets"]) == 1
+    assert payload["targets"][0]["computers"] == ["HOSTA"]
+    assert payload["targets"][0]["commands"] == [
+        {"rule_id": "WN11-PK-000015", "step_index": 1, "cmd": "step-one"},
+        {"rule_id": "WN11-PK-000015", "step_index": 2, "cmd": "step-two"},
+        {"rule_id": "WN11-PK-000015", "step_index": 3, "cmd": "step-three"},
+    ]
+
+
+def test_run_cmd_script_batch_executes_handles_exit_codes_and_skips_followup_steps() -> (
+    None
+):
+    payload = {
+        "targets": [
+            {
+                "computers": ["localhost"],
+                "commands": [
+                    {
+                        "rule_id": "WN11-PK-000015",
+                        "step_index": 1,
+                        "cmd": "Write-Output 'step1-ok'",
+                    },
+                    {
+                        "rule_id": "WN11-PK-000015",
+                        "step_index": 2,
+                        "cmd": "cmd.exe /c exit 7",
+                    },
+                    {
+                        "rule_id": "WN11-PK-000015",
+                        "step_index": 3,
+                        "cmd": "Write-Output 'should-be-skipped'",
+                    },
+                    {
+                        "rule_id": "WN11-AU-000010",
+                        "step_index": 1,
+                        "cmd": "cmd.exe /c exit 0",
+                    },
+                ],
+            }
+        ]
+    }
+
+    resp = invoke_command_script(payload)
+    assert resp.ok is False
+    assert resp.error is None
+    assert resp.summary.total == 4
+    assert resp.summary.succeeded == 2
+    assert resp.summary.failed == 1
+    assert resp.summary.skipped == 1
+
+    r1, r2, r3, r4 = resp.results
+    assert r1.status == "success"
+    assert r1.exit_code == 0
+    assert r1.output == "step1-ok"
+
+    assert r2.status == "failed"
+    assert r2.exit_code == 7
+
+    assert r3.status == "skipped"
+    assert r3.exit_code is None
+
+    assert r4.rule_id == "WN11-AU-000010"
+    assert r4.status == "success"
+    assert r4.exit_code == 0
+
+
+def test_run_cmd_single_param_unreachable_host_json() -> None:
+    script = get_cmd_script_path()
+    proc = subprocess.run(
+        [
+            "powershell.exe",
+            "-NoLogo",
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            str(script),
+            "-ComputerName",
+            "nonexistent-host-fixitpy-cmd.local",
+            "-Command",
+            "gpupdate /force",
+            "-RuleId",
+            "WN11-PK-000015",
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    assert proc.returncode == 0
+    validated = CommandScriptResponse.model_validate_json(proc.stdout)
+    assert validated.ok is False
+    assert validated.summary.unreachable == 1
+    assert validated.results[0].rule_id == "WN11-PK-000015"
     assert validated.results[0].status == "unreachable"

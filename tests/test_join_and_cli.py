@@ -11,6 +11,8 @@ from fix_it_py.modules.excel_loader import Finding
 from fix_it_py.modules.join_data import match_findings
 from fix_it_py.modules.models import Severity
 from fix_it_py.modules.remediator import (
+    CommandActionResult,
+    CommandScriptResponse,
     RegistryActionResult,
     RegistryBatchSummary,
     RegistryScriptResponse,
@@ -147,7 +149,7 @@ def test_match_findings_hosts_fallback_and_coverage(sample_rules_file: Path) -> 
     assert result.coverage == pytest.approx(2 / 3)
 
 
-def test_run_remediations_separates_registry_and_skipped_commands(
+def test_run_remediations_executes_registry_and_commands(
     sample_rules_file: Path,
 ) -> None:
     engine = RuleEngine(sample_rules_file)
@@ -202,17 +204,47 @@ def test_run_remediations_separates_registry_and_skipped_commands(
             )
         ],
     )
+    fake_cmd = CommandScriptResponse(
+        ok=True,
+        error=None,
+        summary=RegistryBatchSummary(
+            total=1, succeeded=1, failed=0, unreachable=0, skipped=0
+        ),
+        results=[
+            CommandActionResult(
+                rule_id="WIN11-02",
+                requested_computer="HOST02",
+                computer="HOST02",
+                step_index=1,
+                command="gpupdate /force",
+                exit_code=0,
+                output="Computer Policy update has completed successfully.",
+                status="success",
+                error=None,
+            )
+        ],
+    )
 
-    with patch(
-        "fix_it_py.modules.remediator.invoke_registry_script", return_value=fake_hkcu
-    ) as mock_invoke:
+    with (
+        patch(
+            "fix_it_py.modules.remediator.invoke_registry_script",
+            return_value=fake_hkcu,
+        ) as mock_reg,
+        patch(
+            "fix_it_py.modules.remediator.invoke_command_script",
+            return_value=fake_cmd,
+        ) as mock_cmd,
+    ):
         run_res = run_remediations(match.remediations)
 
-    mock_invoke.assert_called_once()
+    mock_reg.assert_called_once()
+    mock_cmd.assert_called_once()
     assert run_res.hkcu is not None
     assert run_res.hklm is None
-    assert run_res.summary.succeeded == 1
-    assert [r.rule.id for r in run_res.skipped_commands] == ["WIN11-02"]
+    assert run_res.commands is not None
+    assert run_res.summary.total == 2
+    assert run_res.summary.succeeded == 2
+    assert run_res.all_command_results[0].rule_id == "WIN11-02"
 
 
 def test_cli_summary_plan_and_fix_abort_or_confirm(
@@ -255,9 +287,36 @@ def test_cli_summary_plan_and_fix_abort_or_confirm(
             )
         ],
     )
+    fake_cmd = CommandScriptResponse(
+        ok=True,
+        error=None,
+        summary=RegistryBatchSummary(
+            total=1, succeeded=1, failed=0, unreachable=0, skipped=0
+        ),
+        results=[
+            CommandActionResult(
+                rule_id="WIN11-02",
+                requested_computer="HOST02",
+                computer="HOST02",
+                step_index=1,
+                command="gpupdate /force",
+                exit_code=0,
+                output=None,
+                status="success",
+                error=None,
+            )
+        ],
+    )
 
-    with patch(
-        "fix_it_py.modules.remediator.invoke_registry_script", return_value=fake_hkcu
+    with (
+        patch(
+            "fix_it_py.modules.remediator.invoke_registry_script",
+            return_value=fake_hkcu,
+        ),
+        patch(
+            "fix_it_py.modules.remediator.invoke_command_script",
+            return_value=fake_cmd,
+        ),
     ):
         fix_res = runner.invoke(
             app,
@@ -265,5 +324,6 @@ def test_cli_summary_plan_and_fix_abort_or_confirm(
         )
 
     assert fix_res.exit_code == 0
-    assert "succeeded=1" in fix_res.stdout
-    assert "Skipped 1 command-based remediation(s)" in fix_res.stdout
+    assert "REGISTRY RESULTS" in fix_res.stdout
+    assert "COMMAND RESULTS" in fix_res.stdout
+    assert "succeeded=2" in fix_res.stdout

@@ -69,7 +69,7 @@ uv run fix-it-cli scaffold "C:\AdminTools\acas_export.csv" --stig-name Microsoft
 - [ ] Emphasize VPN IP ranges
 - [ ] Parallel execution
 - [ ] Remediation audit log / exports + retry list
-- [ ] Remote command runner (for the CMD fixes)
+- [x] Remote command runner (for the CMD fixes)
 - [ ] More filters for the `fix` option
 - [x] Multi registry fix for single STIG control
 - [ ] Registry key removal/value deletion

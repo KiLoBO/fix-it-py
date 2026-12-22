@@ -362,6 +362,15 @@ def fix(
 
 def _print_remediation_results(run_result: RemediationRunResult) -> None:
     action_results = run_result.all_results
+    cmd_results = run_result.all_command_results
+
+    status_styles = {
+        "success": "green",
+        "skipped": "yellow",
+        "unreachable": "yellow",
+        "failed": "red",
+        "connection_error": "red",
+    }
 
     if action_results:
         table = Table(
@@ -373,14 +382,6 @@ def _print_remediation_results(run_result: RemediationRunResult) -> None:
             "Status",
             "Error",
         )
-
-        status_styles = {
-            "success": "green",
-            "skipped": "yellow",
-            "unreachable": "yellow",
-            "failed": "red",
-            "connection_error": "red",
-        }
 
         for r in action_results:
             hive_sid = f"{r.hive}\\{r.sid}" if r.sid else r.hive
@@ -395,9 +396,37 @@ def _print_remediation_results(run_result: RemediationRunResult) -> None:
                 r.error or "",
             )
 
-        print("\n[bold]--- RESULTS ---")
+        print("\n[bold]--- REGISTRY RESULTS ---")
         console.print(table)
 
+    if cmd_results:
+        cmd_table = Table(
+            "Computer",
+            "Rule ID",
+            "Step",
+            "Command",
+            "Exit Code",
+            "Status",
+            "Error",
+        )
+
+        for c in cmd_results:
+            style = status_styles.get(c.status, "white")
+            cmd_preview = c.command if len(c.command) <= 70 else f"{c.command[:67]}..."
+            cmd_table.add_row(
+                c.computer,
+                str(c.rule_id or ""),
+                str(c.step_index),
+                cmd_preview,
+                "" if c.exit_code is None else str(c.exit_code),
+                f"[{style}]{c.status}[/{style}]",
+                c.error or "",
+            )
+
+        print("\n[bold]--- COMMAND RESULTS ---")
+        console.print(cmd_table)
+
+    if action_results or cmd_results:
         s = run_result.summary
         print(
             f"\n[bold]Summary:[/bold] total={s.total} | "
@@ -406,11 +435,3 @@ def _print_remediation_results(run_result: RemediationRunResult) -> None:
             f"[yellow]unreachable={s.unreachable}[/yellow] | "
             f"[yellow]skipped={s.skipped}[/yellow]"
         )
-
-    if run_result.skipped_commands:
-        print(
-            f"\n[bold yellow]Skipped {len(run_result.skipped_commands)} command-based "
-            f"remediation(s) (command execution not yet implemented):"
-        )
-        for rem in run_result.skipped_commands:
-            print(f"    - [{rem.rule.id}] {rem.rule.name}")
