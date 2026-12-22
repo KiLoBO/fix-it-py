@@ -38,7 +38,7 @@ class Fix(BaseModel):
 
     risk: Literal["low", "medium", "high"] = "medium"
     registry: list[RegistryFix] = Field(default_factory=list)
-    command: CommandFix | None = None
+    command: list[CommandFix] = Field(default_factory=list)
 
     @field_validator("registry", mode="before")
     @classmethod
@@ -49,9 +49,18 @@ class Fix(BaseModel):
             return [v]
         return v
 
+    @field_validator("command", mode="before")
+    @classmethod
+    def _coerce_command_list(cls, v: Any) -> Any:
+        if v is None:
+            return []
+        if isinstance(v, (CommandFix, dict)):
+            return [v]
+        return v
+
     @model_validator(mode="after")
     def _require_fix_action(self) -> "Fix":
-        if not self.registry and self.command is None:
+        if not self.registry and not self.command:
             raise ValueError(
                 "fix must define at least one 'registry' block or a 'command' block"
             )
@@ -229,12 +238,14 @@ def node_to_dict(node: rkdl.Node) -> dict:
 
     fix_data: dict = {"risk": child_value(fix_node, "risk", "medium")}
 
-    # Handle nested fix types (multiple registry blocks and/or command)
+    # Handle nested fix types (multiple registry and/or command blocks)
     if fix_node:
         registry_nodes = [
             child for child in (fix_node.children or []) if child.name == "registry"
         ]
-        command_node = fix_node.get("command")
+        command_nodes = [
+            child for child in (fix_node.children or []) if child.name == "command"
+        ]
 
         if registry_nodes:
             fix_data["registry"] = [
@@ -247,10 +258,13 @@ def node_to_dict(node: rkdl.Node) -> dict:
                 }
                 for reg_node in registry_nodes
             ]
-        if command_node:
-            fix_data["command"] = {
-                "cmd": child_value(command_node, "cmd"),
-            }
+        if command_nodes:
+            fix_data["command"] = [
+                {
+                    "cmd": child_value(cmd_node, "cmd"),
+                }
+                for cmd_node in command_nodes
+            ]
 
     return {
         "id": prop(node, "id"),

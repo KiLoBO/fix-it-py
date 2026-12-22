@@ -113,8 +113,8 @@ def _print_remediations(match) -> None:
                     f"    registry: {r.hive}\\{r.path} {r.value_name}={r.value} ({r.value_type})"
                 )
 
-        if fix.command is not None:
-            print(f"    command: {fix.command.cmd}")
+        for c in fix.command:
+            print(f"    command: {c.cmd}")
         print(f"    hosts ({len(rem.hosts)}): {', '.join(rem.hosts)}")
 
 

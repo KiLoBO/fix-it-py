@@ -16,7 +16,7 @@ An ACAS export will be evaluated against bundled or a given rule set and finding
 # Rule Configuration
 Rules are written in KDL documents. See `src/fix_it_py/rules/` for examples.
 
-Current fix options are `registry` (one or more `registry { ... }` blocks per rule) or `command`. Any HKCU changes will be applied to all user hives in `HKU:\`. 
+Current fix options are `registry` (one or more `registry { ... }` blocks per rule) or `command` (one or more `command { ... }` blocks per rule). Any HKCU changes will be applied to all user hives in `HKU:\`. 
 
 Includes are allowed. Relative paths are resolved against the directory of the file that contains the `include`. Absolute paths are also accepted.
 

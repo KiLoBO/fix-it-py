@@ -58,12 +58,14 @@ def test_load_rules_resolves_nested_includes(tmp_path: Path) -> None:
     assert [r.id for r in rules] == ["200", "100"]
     assert len(rules[0].fix.registry) == 1
     assert rules[0].fix.registry[0].hive == "HKLM"
+    assert rules[0].fix.command == []
     assert rules[1].fix.registry == []
-    assert rules[1].fix.command is not None
+    assert len(rules[1].fix.command) == 1
+    assert rules[1].fix.command[0].cmd == "gpupdate /force"
     assert rules[1].fix.risk == "medium"
 
 
-def test_load_rules_supports_multi_value_registry_and_rejects_empty_fix(
+def test_load_rules_supports_multi_value_registry_and_multi_command_and_rejects_empty_fix(
     tmp_path: Path,
 ) -> None:
     kdl_path = tmp_path / "multi_reg.kdl"
@@ -91,6 +93,22 @@ def test_load_rules_supports_multi_value_registry_and_rejects_empty_fix(
                     }
                 }
             }
+            rule id="WN11-PK-000015" {
+                name "Multi-command InstallRoot Rule"
+                severity "high"
+                fix {
+                    risk "low"
+                    command {
+                        cmd #"& 'C:\Program Files\DoD-PKE\InstallRoot\InstallRoot.exe' --update --silent | Out-Null"#
+                    }
+                    command {
+                        cmd #"& 'C:\Program Files\DoD-PKE\InstallRoot\InstallRoot.exe' --insert --store JAVA --group DoD --storepath "C:\Program Files (x86)\Java\jre-1.8\lib\security\cacerts" --silent | Out-Null"#
+                    }
+                    command {
+                        cmd #"& 'C:\Program Files\DoD-PKE\InstallRoot\InstallRoot.exe' --insert --silent | Out-Null"#
+                    }
+                }
+            }
             rule id="EMPTY-FIX" {
                 name "Missing both registry and command"
                 severity "low"
@@ -104,9 +122,11 @@ def test_load_rules_supports_multi_value_registry_and_rejects_empty_fix(
     )
 
     rules, errors = load_rules(kdl_path)
-    assert [r.id for r in rules] == ["DTOO607"]
+    assert [r.id for r in rules] == ["DTOO607", "WN11-PK-000015"]
     assert len(rules[0].fix.registry) == 2
     assert [reg.hive for reg in rules[0].fix.registry] == ["HKLM", "HKCU"]
+    assert len(rules[1].fix.command) == 3
+    assert "--store JAVA" in rules[1].fix.command[1].cmd
     assert len(errors) == 1
     assert errors[0].rule_id == "EMPTY-FIX"
 

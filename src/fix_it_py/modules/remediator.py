@@ -187,7 +187,7 @@ def run_remediations(
 ) -> RemediationRunResult:
     """Execute all registry remediations (HKCU and HKLM) and collect skipped command fixes."""
     rem_list = list(remediations)
-    skipped_commands = [rem for rem in rem_list if rem.rule.fix.command is not None]
+    skipped_commands = [rem for rem in rem_list if rem.rule.fix.command]
 
     hkcu_payload = build_hive_payload(rem_list, "HKCU")
     hklm_payload = build_hive_payload(rem_list, "HKLM")
