@@ -83,7 +83,7 @@ uv run fix-it-cli scaffold "C:\AdminTools\acas_export.csv" --stig-name Microsoft
 # Rule writing status (by STIG)
 - [ ] IE 11
 - [ ] Office 365
-- [ ] Microsoft Windows 11
+- [x] Microsoft Windows 11
 - [x] Adobe Acrobat
 - [x] Microsoft OneDrive
 - [x] Microsoft Windows 10
