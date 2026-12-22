@@ -1,0 +1,385 @@
+rules {
+    rule id="AADC-CN-000990" {
+        name "Periodic downloading of Adobe European certificates must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKCU"
+                path #"Software\Adobe\Adobe Acrobat\DC\Security\cDigSig\cEUTLDownload"#
+                value_name "bLoadSettingsFromURL"
+                value 0
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028141
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213126r766535_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-001320" {
+        name "Periodic downloading of Adobe certificates must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKCU"
+                path #"Software\Adobe\Adobe Acrobat\DC\Security\cDigSig\cAdobeDownload"#
+                value_name "bLoadSettingsFromURL"
+                value 0
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028154
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213138r766568_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-000205" {
+        name "Enhanced Security for standalone mode must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown"#
+                value_name "bEnhancedSecurityStandalone"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028132
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213117r766511_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-000210" {
+        name "Enhanced Security for browser mode must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown"#
+                value_name "bEnhancedSecurityInBrowser"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028133
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213118r766514_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-000280" {
+        name "Access to unknown websites must be restricted"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cDefaultLaunchURLPerms"#
+                value_name "iUnknownURLPerms"
+                value 3
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028135
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213120r766520_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-000285" {
+        name "Access to websites must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cDefaultLaunchURLPerms"#
+                value_name "iURLPerms"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028136
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213121r766523_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-000290" {
+        name "Adobe Acrobat must be configured to block Flash Content"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown"#
+                value_name "bEnableFlash"
+                value 0
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028137
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213122r766526_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-000295" {
+        name "The Send and Track plugin for Outlook must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cCloud"#
+                value_name "bAdobeSendPluginToggle"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028138
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213123r766529_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-001010" {
+        name "Protected Mode must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown"#
+                value_name "bProtectedMode"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028142
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213127r766538_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-001280" {
+        name "Default Handler changes must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown"#
+                value_name "bDisablePDFHandlerSwitching"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028145
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213130r766544_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-001285" {
+        name "Must disable the ability to store files on Acrobat.com"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cCloud"#
+                value_name "bDisableADCFileStore"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028146
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213131r766547_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-001290" {
+        name "Cloud Synchronization must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cServices"#
+                value_name "bTogglePrefsSync"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028147
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213132r766550_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-001300" {
+        name "Third-party web connectors must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cServices"#
+                value_name "bToggleWebConnectors"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028150
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213134r766556_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-001305" {
+        name "Webmail must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cWebmailProfiles"#
+                value_name "bDisableWebmail"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028151
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213135r766559_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-001310" {
+        name "The Welcome Screen must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown\cWelcomeScreen"#
+                value_name "bShowWelcomeScreen"
+                value 0
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028152
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213136r766562_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="AADC-CN-001325" {
+        name "Privileged host locations must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown"#
+                value_name "bDisableTrustedSites"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1028155
+            stig "Adobe Acrobat Pro DC Continuous"
+            stig_rule "SV-213139r766571_rule"
+        }
+
+        notes ""
+    }
+}

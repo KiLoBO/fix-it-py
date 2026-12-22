@@ -1,0 +1,97 @@
+rules {
+    rule id="EDGE-00-000001" {
+        name "User control of proxy settings must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Microsoft\Edge"#
+                value_name "ProxySettings"
+                value #"{"ProxyMode": "pac_script", "ProxyPacMandatory": false, "ProxyPacUrl": "https://global.pac.menlosecurity.com/health-bf03575f22fb/DHA-default.dat"}"#
+                value_type "String"
+            }
+        }
+
+        references {
+            plugin_id 1042235
+            stig "MS Edge"
+            stig_rule "SV-235719r1156558_rule"
+        }
+
+        notes "Value is from enterprise."
+    }
+
+    rule id="EDGE-00-000005" {
+        name "InPrivate mode must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Edge"#
+                value_name "InPrivateModeAvailability"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1037427
+            stig "MS Edge"
+            stig_rule "SV-235723r960864_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="EDGE-00-000006" {
+        name "Background processing must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Edge"#
+                value_name "BackgroundModeEnabled"
+                value 0
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1037428
+            stig "MS Edge"
+            stig_rule "SV-235724r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="EDGE-00-000008" {
+        name "The ability of sites to show pop-ups must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Edge"#
+                value_name "DefaultPopupsSetting"
+                value 2
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1037429
+            stig "MS Edge"
+            stig_rule "SV-235725r960963_rule"
+        }
+
+        notes ""
+    }
+}

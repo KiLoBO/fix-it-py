@@ -1,0 +1,73 @@
+rules {
+    rule id="APPNET0046" {
+        name "The Trust Providers Software Publishing State must be set to 0x23C00"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKCU"
+                path #"Software\Microsoft\Windows\CurrentVersion\WinTrust\Trust Providers\Software Publishing"#
+                value_name "State"
+                value 0x23C00
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1040382
+            stig "MS Dot Net Framework"
+            stig_rule "SV-225224r961038_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="APPNET0075" {
+        name "Update and configure the .NET Framework to support TLS"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Microsoft\.NETFramework\v4.0.30319"#
+                value_name "SchUseStrongCrypto"
+                value 1
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Wow6432Node\Microsoft\.NETFramework\v4.0.30319"#
+                value_name "SchUseStrongCrypto"
+                value 1
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Microsoft\.NETFramework\v4.0.30319"#
+                value_name "SystemDefaultTlsVersions"
+                value 1
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Wow6432Node\Microsoft\.NETFramework\v4.0.30319"#
+                value_name "SystemDefaultTlsVersions"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1040399
+            stig "MS Dot Net Framework"
+            stig_rule "SV-225238r1069480_rule"
+        }
+
+        notes "Requires reboot"
+    }
+}

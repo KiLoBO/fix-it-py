@@ -1,0 +1,25 @@
+rules {
+    rule id="DTBC-0068" {
+        name "Chrome development tools must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Policies\Google\Chrome"#
+                value_name "DeveloperToolsAvailability"
+                value 2
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1041086
+            stig "Google Chrome Current"
+            stig_rule "SV-221599r961167_rule"
+        }
+
+        notes "Admin PCs may have this enabled."
+    }
+}

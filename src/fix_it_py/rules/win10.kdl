@@ -1,0 +1,49 @@
+rules {
+    rule id="WN10-CC-000145" {
+        name "Users must be prompted for a password on resume from sleep (on battery)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51"#
+                value_name "DCSettingIndex"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1040288
+            stig "MS Windows 10"
+            stig_rule "SV-220821r1051027_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN10-CC-000150" {
+        name "The user must be prompted for a password on resume from sleep (plugged in)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51"#
+                value_name "ACSettingIndex"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1040289
+            stig "MS Windows 10"
+            stig_rule "SV-220822r1051028_rule"
+        }
+
+        notes ""
+    }
+}

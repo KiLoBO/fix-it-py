@@ -1,9 +1,18 @@
 include "m365.kdl"
+include "adobe.kdl"
+include "chrome.kdl"
+include "dotnet.kdl"
+include "edge.kdl"
+include "ie11.kdl"
+include "onedrive.kdl"
+include "win10.kdl"
+include "win11.kdl"
 
 rules {
-    rule id="1234" {
-        name "Must trust DOD certs"
+    rule id="EXAMPLE-CMD-000001" {
+        name "Example CMD fix"
         severity "low"
+
         fix {
             risk "low"
             command {
@@ -12,9 +21,33 @@ rules {
         }
 
         references {
-            plugin_id "1234"
-            stig ""
-            stig_rule ""
+            plugin_id 1234
+            stig "Example STIG"
+            stig_rule "SV-blah_rule"
         }
+    }
+
+    rule id="EXAMPLE-REG-000001" {
+        name "Example registry fix"
+        severity "low"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\OneDrive"#
+                value_name "DisablePersonalSync"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1235
+            stig "Example STIG"
+            stig_rule "SV-blah2_rule"
+        }
+
+        notes ""
     }
 }

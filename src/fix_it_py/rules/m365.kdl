@@ -1,47 +1,2591 @@
 rules {
-    rule id="1040907" { // acas plugin ID
-        name "VBA Macros not digitally signed must be blocked in Excel"
+    rule id="O365-AC-000001" {
+        name "Macros must be blocked from running in Access files from the Internet"
         severity "high"
 
         fix {
             risk "low"
             registry {
-                hive "HKCU"
-                path #"software\policies\Microsoft\office\16.0\excel\security"#
-                value_name "vbawarnings"
-                value 3
-                value_type "DWord"
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
             }
         }
 
         references {
-            plugin_id "1040907" // acas plugin ID
-            stig "MS Office 365 ProPlus" // disa_benchmark
-            stig_rule "V-223311" // vuln id
+            plugin_id 1040891
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223280r961050_rule"
         }
 
         notes ""
     }
 
-    rule id="1040969" { // acas plugin ID
-        name "Trusted Locations on the network must be disabled in Excel."
+    rule id="O365-AC-000002" {
+        name "Trust Bar Notifications for unsigned application add-ins in Access must be disabled and blocked"
         severity "high"
 
         fix {
             risk "low"
             registry {
-                hive "HKCU"
-                path #"Software\Policies\Microsoft\Office\16.0\excel\security\trusted locations"#
-                value_name "AllowNetworkLocations"
-                value 0
-                value_type "DWord"
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
             }
         }
 
         references {
-            plugin_id "1040969" // acas plugin ID
-            stig "MS Office 365 ProPlus" // disa_benchmark
-            stig_rule "V-223311" // vuln id
+            plugin_id 1040892
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223281r1016166_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-AC-000003" {
+        name "VBA macros not digitally signed must be blocked in Access"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040893
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223282r1082349_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-CO-000001" {
+        name "The Macro Runtime Scan Scope must be enabled for all documents"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040894
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223284r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-CO-000002" {
+        name "Document metadata for rights managed Office Open XML files must be protected"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040895
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223285r1067544_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-CO-000003" {
+        name "The Office client must be prevented from polling the SharePoint Server for published links"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040896
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223286r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-CO-000004" {
+        name "Custom user interface (UI) code must be blocked from loading in all Office applications"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041013
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223287r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-CO-000005" {
+        name "ActiveX Controls must be initialized in Safe Mode"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040897
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223288r961779_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-CO-000006" {
+        name "Macros in all Office applications that are opened programmatically by another application must be opened based upon macro security level"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040898
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223289r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-CO-000007" {
+        name "Trust Bar notifications must be configured to display information in the Message Bar about the content that has been automatically blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040899
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223290r1016167_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-CO-000008" {
+        name "Office applications must be configured to specify encryption type in password-protected Office 97-2003 files"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040900
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223291r961128_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-CO-000009" {
+        name "Office applications must be configured to specify encryption type in password-protected Office Open XML files"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040901
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223292r961128_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-CO-000010" {
+        name "Users must be prevented from creating new trusted locations in the Trust Center"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040902
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223293r961353_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-CO-000012" {
+        name "Office applications must not load XML expansion packs with Smart Documents"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040903
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223294r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-CO-000028" {
+        name "Sending of diagnostic data to Microsoft must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041331
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-278355r1152352_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000003" {
+        name "Dynamic Data Exchange (DDE) server launch in Excel must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040908
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223312r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000004" {
+        name "Dynamic Data Exchange (DDE) server lookup in Excel must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040909
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223313r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000005" {
+        name "Open/save of dBase III / IV format files must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040910
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223314r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000006" {
+        name "Open/save of Dif and Sylk format files must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040911
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223315r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000007" {
+        name "Open/save of Excel 2 macrosheets and add-in files must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040912
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223316r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000008" {
+        name "Open/save of Excel 2 worksheets must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040913
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223317r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000009" {
+        name "Open/save of Excel 3 macrosheets and add-in files must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040914
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223318r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000010" {
+        name "Open/save of Excel 3 worksheets must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040915
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223319r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000011" {
+        name "Open/save of Excel 4 macrosheets and add-in files must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040916
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223320r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000012" {
+        name "Open/save of Excel 4 workbooks must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040917
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223321r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000013" {
+        name "Open/save of Excel 4 worksheets must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040918
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223322r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000014" {
+        name "Open/save of Excel 95 workbooks must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040919
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223323r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000015" {
+        name "Open/save of Excel 95-97 workbooks and templates must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040920
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223324r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000016" {
+        name "The default file block behavior must be set to not open blocked files in Excel"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040921
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223325r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000017" {
+        name "Open/save of Web pages and Excel 2003 XML spreadsheets must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040922
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223326r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000018" {
+        name "Extraction options must be blocked when opening corrupt Excel workbooks"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040923
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223327r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000019" {
+        name "Updating of links in Excel must be prompted and not automatic"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040924
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223328r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000020" {
+        name "Loading of pictures from Web pages not created in Excel must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040925
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223329r961779_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000021" {
+        name "AutoRepublish in Excel must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040926
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223330r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000022" {
+        name "AutoRepublish warning alert in Excel must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040927
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223331r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000023" {
+        name "File extensions must be enabled to match file types in Excel"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040928
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223332r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000025" {
+        name "File validation in Excel must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040930
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223334r960921_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000027" {
+        name "Macros must be blocked from running in Excel files from the Internet"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040932
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223336r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000028" {
+        name "Trust Bar notification must be enabled for unsigned application add-ins in Excel and blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040933
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223337r1016168_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000029" {
+        name "Untrusted Microsoft Query files must be blocked from opening in Excel"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040934
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223338r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000030" {
+        name "Untrusted database files must be opened in Excel in Protected View mode"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040935
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223339r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000033" {
+        name "Files failing file validation must be opened in Excel in Protected view mode and disallow edits"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041027
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223342r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-EX-000034" {
+        name "File attachments from Outlook must be opened in Excel in Protected mode"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040938
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223343r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000001" {
+        name "The Exchange client authentication with Exchange servers must be enabled to use Kerberos Password Authentication"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040941
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223346r961878_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000002" {
+        name "Outlook must use remote procedure call (RPC) encryption to communicate with Microsoft Exchange servers"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040942
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223347r961878_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000003" {
+        name "Scripts associated with public folders must be prevented from execution in Outlook"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040943
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223348r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000004" {
+        name "Scripts associated with shared folders must be prevented from execution in Outlook"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040944
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223349r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000005" {
+        name "Files dragged from an Outlook e-mail to the file system must be created in ANSI format"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040945
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223350r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000007" {
+        name "Active X One-Off forms must only be enabled to load with Outlook Controls"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040947
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223352r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000008" {
+        name "Outlook must be configured to prevent users overriding attachment security settings"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040948
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223353r961353_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000009" {
+        name "Internet must not be included in Safe Zone for picture download in Outlook"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040949
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223354r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000010" {
+        name "The Publish to Global Address List (GAL) button must be disabled in Outlook"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040950
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223355r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000011" {
+        name "The minimum encryption key length in Outlook must be at least 168"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041336
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223356r1117184_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000012" {
+        name "The warning about invalid digital signatures must be enabled to warn Outlook users"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040952
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223357r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000013" {
+        name "Outlook must be configured to allow retrieving of Certificate Revocation Lists (CRLs) always when online"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040953
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223358r961893_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000014" {
+        name "The Outlook Security Mode must be enabled to always use the Outlook Security Group Policy"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040954
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223359r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000015" {
+        name "The ability to demote attachments from Level 2 to Level 1 must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040955
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223360r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000016" {
+        name "The display of Level 1 attachments must be disabled in Outlook"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040956
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223361r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000019" {
+        name "Outlook must be configured to not run scripts in forms in which the script and the layout are contained within the message"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040959
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223364r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000020" {
+        name "When a custom action is executed that uses the Outlook object model, Outlook must automatically deny it"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040960
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223365r961779_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000021" {
+        name "When an untrusted program attempts to programmatically access an Address Book using the Outlook object model, Outlook must automatically deny it"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040961
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223366r961779_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000022" {
+        name "When a user designs a custom form in Outlook and attempts to bind an Address Information field to a combination or formula custom field, Outlook must automatically deny it"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040962
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223367r961779_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000023" {
+        name "When an untrusted program attempts to use the Save As command to programmatically save an item, Outlook must automatically deny it"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040963
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223368r961779_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000024" {
+        name "When an untrusted program attempts to gain access to a recipient field, such as the, To- field, using the Outlook object model, Outlook must automatically deny it"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040964
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223369r961779_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000025" {
+        name "When an untrusted program attempts to programmatically send e-mail in Outlook using the Response method of a task or meeting request, Outlook must automatically deny it"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040965
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223370r961779_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000026" {
+        name "When an untrusted program attempts to send e-mail programmatically using the Outlook object model, Outlook must automatically deny it"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040966
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223371r961779_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000027" {
+        name "Outlook must be configured to not allow hyperlinks in suspected phishing messages"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040967
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223372r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-OU-000028" {
+        name "The Security Level for macros in Outlook must be configured to Warn for signed and disable unsigned"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040968
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223373r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PR-000001" {
+        name "Trusted Locations on the network must be disabled in Project"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040969
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223374r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PR-000002" {
+        name "Project must automatically disable unsigned add-ins without informing users"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040970
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223375r1016169_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PR-000003" {
+        name "VBA Macros not digitally signed must be blocked in Project"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040971
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223376r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PT-000001" {
+        name "VBA Macros not digitally signed must be blocked in PowerPoint"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040972
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223377r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PT-000003" {
+        name "Open/Save of PowerPoint 97-2003 presentations, shows, templates, and add-in files must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040974
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223379r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PT-000004" {
+        name "The default file block behavior must be set to not open blocked files in PowerPoint"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040975
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223380r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PT-000006" {
+        name "File validation in PowerPoint must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040977
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223382r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PT-000007" {
+        name "Macros from the Internet must be blocked from running in PowerPoint"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040978
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223383r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PT-000008" {
+        name "Unsigned add-ins in PowerPoint must be blocked with no Trust Bar Notification to the user"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040979
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223384r1016170_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PT-000009" {
+        name "Files downloaded from the Internet must be opened in Protected view in PowerPoint"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040980
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223385r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PT-000010" {
+        name "PowerPoint attachments opened from Outlook must be in Protected View"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040981
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223386r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PT-000011" {
+        name "Files in unsafe locations must be opened in Protected view in PowerPoint"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040982
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223387r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PT-000012" {
+        name "If file validation fails, files must be opened in Protected view in PowerPoint with ability to edit disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041028
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223388r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PT-000013" {
+        name "The use of network locations must be ignored in PowerPoint"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040983
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223389r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PU-000001" {
+        name "Publisher must be configured to prompt the user when another application programmatically opens a macro"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040984
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223390r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PU-000002" {
+        name "Publisher must automatically disable unsigned add-ins without informing users"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040985
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223391r1016171_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-PU-000003" {
+        name "Publisher must disable all unsigned VBA macros"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040986
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223392r1016172_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-VI-000001" {
+        name "VBA Macros not digitally signed must be blocked in Visio"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040987
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223393r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-VI-000002" {
+        name "Trusted Locations on the network must be disabled in Visio"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040988
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223394r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-VI-000003" {
+        name "Visio must automatically disable unsigned add-ins without informing users"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040989
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223395r1016173_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-VI-000004" {
+        name "Visio 2000-2002 Binary Drawings, Templates and Stencils must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040990
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223396r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-VI-000005" {
+        name "Visio 2003-2010 Binary Drawings, Templates and Stencils must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040991
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223397r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-VI-000006" {
+        name "Visio 5.0 or earlier Binary Drawings, Templates and Stencils must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040992
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223398r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-VI-000007" {
+        name "Macros must be blocked from running in Visio files from the Internet"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040993
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223399r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000001" {
+        name "Word must automatically disable unsigned add-ins without informing users"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040994
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223400r1016174_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000005" {
+        name "If file validation fails, files must be opened in Protected view in Word with ability to edit disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041029
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223404r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000006" {
+        name "Word attachments opened from Outlook must be in Protected View"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040998
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223405r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000007" {
+        name "The default file block behavior must be set to not open blocked files in Word"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040999
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223406r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000008" {
+        name "Open/Save of Word 2 and earlier binary documents and templates must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041000
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223407r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000009" {
+        name "Open/Save of Word 2000 binary documents and templates must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041001
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223408r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000010" {
+        name "Open/Save of Word 2003 binary documents and templates must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041002
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223409r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000011" {
+        name "Open/Save of Word 2007 and later binary documents and templates must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041003
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223410r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000012" {
+        name "Open/Save of Word 6.0 binary documents and templates must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041004
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223411r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000013" {
+        name "Open/Save of Word 95 binary documents and templates must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041005
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223412r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000014" {
+        name "Open/Save of Word 97 binary documents and templates must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041006
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223413r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000015" {
+        name "Open/Save of Word XP binary documents and templates must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041007
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223414r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000016" {
+        name "In Word, macros must be blocked from running, even if Enable all macros is selected in the Macro Settings section of the Trust Center"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041008
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223415r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000017" {
+        name "Trusted Locations on the network must be disabled in Word"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041009
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223416r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000018" {
+        name "VBA Macros not digitally signed must be blocked in Word"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041010
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223417r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="O365-WD-000019" {
+        name "File validation in Word must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1041011
+            stig "MS Office 365 ProPlus"
+            stig_rule "SV-223418r960921_rule"
         }
 
         notes ""

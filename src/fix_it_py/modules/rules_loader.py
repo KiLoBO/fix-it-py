@@ -3,7 +3,14 @@ from pathlib import Path
 from typing import Any, Literal
 
 import rkdl
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
 
 from fix_it_py.modules.models import Severity
 
@@ -30,8 +37,25 @@ class Fix(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     risk: Literal["low", "medium", "high"] = "medium"
-    registry: RegistryFix | None = None
+    registry: list[RegistryFix] = Field(default_factory=list)
     command: CommandFix | None = None
+
+    @field_validator("registry", mode="before")
+    @classmethod
+    def _coerce_registry_list(cls, v: Any) -> Any:
+        if v is None:
+            return []
+        if isinstance(v, (RegistryFix, dict)):
+            return [v]
+        return v
+
+    @model_validator(mode="after")
+    def _require_fix_action(self) -> "Fix":
+        if not self.registry and self.command is None:
+            raise ValueError(
+                "fix must define at least one 'registry' block or a 'command' block"
+            )
+        return self
 
 
 class References(BaseModel):
@@ -47,7 +71,7 @@ class Rule(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    id: int
+    id: str = Field(min_length=1)
     name: str
     severity: Severity
     category: str | None = None
@@ -57,10 +81,18 @@ class Rule(BaseModel):
     fix: Fix
     references: References | None = None
 
+    @field_validator("id", mode="before")
+    @classmethod
+    def _normalize_id(cls, v: Any) -> Any:
+        if v is None:
+            return v
+        return str(v).strip()
+
 
 class RuleError(BaseModel):
     rule_id: str
     message: str
+
 
 def iter_includes(doc: rkdl.Document) -> Iterator[rkdl.Node]:
     """Yield all `include` nodes, both at top level and inside `rules{}`."""
@@ -72,6 +104,7 @@ def iter_includes(doc: rkdl.Document) -> Iterator[rkdl.Node]:
             if child.name == "include":
                 yield child
 
+
 def resolve_include(current_file: Path, include_node: rkdl.Node) -> Path | None:
     """Resolve include path relative to the currrent file."""
     path_str: str | None = None
@@ -80,7 +113,7 @@ def resolve_include(current_file: Path, include_node: rkdl.Node) -> Path | None:
         path_str = str(include_node.args[0])
     else:
         path_str = prop(include_node, "path") or prop(include_node, "file")
-    
+
     if not isinstance(path_str, str) or not path_str.strip():
         return None
 
@@ -109,6 +142,7 @@ def resolve_include(current_file: Path, include_node: rkdl.Node) -> Path | None:
 #             )
 
 #     return rules, errors
+
 
 def load_rules(
     path: str | Path, *, _seen: set[Path] | None = None
@@ -195,20 +229,25 @@ def node_to_dict(node: rkdl.Node) -> dict:
 
     fix_data: dict = {"risk": child_value(fix_node, "risk", "medium")}
 
-    # Handle nested fix types
+    # Handle nested fix types (multiple registry blocks and/or command)
     if fix_node:
-        registry_node = fix_node.get("registry")
+        registry_nodes = [
+            child for child in (fix_node.children or []) if child.name == "registry"
+        ]
         command_node = fix_node.get("command")
 
-        if registry_node:
-            fix_data["registry"] = {
-                "hive": child_value(registry_node, "hive"),
-                "path": child_value(registry_node, "path"),
-                "value_name": child_value(registry_node, "value_name"),
-                "value": child_value(registry_node, "value"),
-                "value_type": child_value(registry_node, "value_type"),
-            }
-        elif command_node:
+        if registry_nodes:
+            fix_data["registry"] = [
+                {
+                    "hive": child_value(reg_node, "hive"),
+                    "path": child_value(reg_node, "path"),
+                    "value_name": child_value(reg_node, "value_name"),
+                    "value": child_value(reg_node, "value"),
+                    "value_type": child_value(reg_node, "value_type"),
+                }
+                for reg_node in registry_nodes
+            ]
+        if command_node:
             fix_data["command"] = {
                 "cmd": child_value(command_node, "cmd"),
             }
@@ -235,14 +274,34 @@ class RuleEngine:
     def __init__(self, rules_file: str | Path):
         self.rules_file = Path(rules_file)
         self.rules, self.errors = load_rules(self.rules_file)
-        self.by_id: dict[int, Rule] = {}
+        self.by_id: dict[str, Rule] = {}
+        self.by_plugin_id: dict[int, Rule] = {}
         for rule in self.rules:
-            if rule.id in self.by_id:
+            norm_id = rule.id.upper()
+            if norm_id in self.by_id:
                 raise ValueError(f"Duplicate rule id {rule.id} in {self.rules_file}")
-            self.by_id[rule.id] = rule
+            self.by_id[norm_id] = rule
 
-    def get_by_id(self, rule_id: int) -> Rule | None:
-        return self.by_id.get(rule_id)
+            if rule.references and rule.references.plugin_id is not None:
+                pid = rule.references.plugin_id
+                if pid in self.by_plugin_id:
+                    raise ValueError(
+                        f"Duplicate references.plugin_id {pid} in {self.rules_file}"
+                    )
+                self.by_plugin_id[pid] = rule
+
+    def get_by_id(self, rule_id: str) -> Rule | None:
+        return self.by_id.get(rule_id.strip().upper())
+
+    def get_by_plugin_id(self, plugin_id: int) -> Rule | None:
+        return self.by_plugin_id.get(plugin_id)
+
+    def match_finding(self, stig_id: str, plugin_id: int) -> Rule | None:
+        if stig_id:
+            rule = self.get_by_id(stig_id)
+            if rule is not None:
+                return rule
+        return self.get_by_plugin_id(plugin_id)
 
     def find(self, severity: Severity | None = None) -> list[Rule]:
         if severity is None:

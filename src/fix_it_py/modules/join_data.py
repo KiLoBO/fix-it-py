@@ -32,12 +32,12 @@ class MatchResult(BaseModel):
 
 
 def match_findings(findings: Iterable[Finding], engine: RuleEngine) -> MatchResult:
-    grouped: dict[int, list[Finding]] = defaultdict(list)
-    matched_rules: dict[int, Rule] = {}
+    grouped: dict[str, list[Finding]] = defaultdict(list)
+    matched_rules: dict[str, Rule] = {}
     unmatched: list[Finding] = []
 
     for finding in findings:
-        rule = engine.get_by_id(finding.plugin_id)
+        rule = engine.match_finding(finding.stig_id, finding.plugin_id)
         if rule is None:
             unmatched.append(finding)
             continue
@@ -46,8 +46,8 @@ def match_findings(findings: Iterable[Finding], engine: RuleEngine) -> MatchResu
 
     return MatchResult(
         remediations=tuple(
-            Remediation(rule=matched_rules[pid], findings=tuple(fs))
-            for pid, fs in grouped.items()
+            Remediation(rule=matched_rules[rid], findings=tuple(fs))
+            for rid, fs in grouped.items()
         ),
         unmatched=tuple(unmatched),
     )

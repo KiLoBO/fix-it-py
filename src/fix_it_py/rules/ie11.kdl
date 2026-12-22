@@ -1,0 +1,3241 @@
+rules {
+    rule id="DTBI014-IE11" {
+        name "Turn off Encryption Support must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042242
+            stig "IE 11"
+            stig_rule "SV-250540r1117186_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI015-IE11" {
+        name "The Internet Explorer warning about certificate address mismatch must be enforced"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042243
+            stig "IE 11"
+            stig_rule "SV-223015r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI018-IE11" {
+        name "Check for publishers certificate revocation must be enforced"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042244
+            stig "IE 11"
+            stig_rule "SV-223016r961038_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI022-IE11" {
+        name "The Download signed ActiveX controls property must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042245
+            stig "IE 11"
+            stig_rule "SV-223017r961089_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI023-IE11" {
+        name "The Download unsigned ActiveX controls property must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042246
+            stig "IE 11"
+            stig_rule "SV-223018r961089_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI024-IE11" {
+        name "The Initialize and script ActiveX controls not marked as safe property must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042247
+            stig "IE 11"
+            stig_rule "SV-223019r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI031-IE11" {
+        name "The Java permissions must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042248
+            stig "IE 11"
+            stig_rule "SV-223020r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI032-IE11" {
+        name "Accessing data sources across domains must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042249
+            stig "IE 11"
+            stig_rule "SV-223021r1117169_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI036-IE11" {
+        name "Functionality to drag and drop or copy and paste files must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042250
+            stig "IE 11"
+            stig_rule "SV-223022r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI038-IE11" {
+        name "Launching programs and files in IFRAME must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042251
+            stig "IE 11"
+            stig_rule "SV-223023r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI039-IE11" {
+        name "Navigating windows and frames across different domains must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042252
+            stig "IE 11"
+            stig_rule "SV-223024r1117169_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI042-IE11" {
+        name "Userdata persistence must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042253
+            stig "IE 11"
+            stig_rule "SV-223025r961128_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI044-IE11" {
+        name "Clipboard operations via script must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042254
+            stig "IE 11"
+            stig_rule "SV-223026r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI046-IE11" {
+        name "Logon options must be configured to prompt (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042255
+            stig "IE 11"
+            stig_rule "SV-223027r1043178_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI061-IE11" {
+        name "Java permissions must be configured with High Safety (Intranet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042256
+            stig "IE 11"
+            stig_rule "SV-223028r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI062-IE11" {
+        name "Anti-Malware programs against ActiveX controls must be run for the Intranet zone"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042359
+            stig "IE 11"
+            stig_rule "SV-223029r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI091-IE11" {
+        name "Java permissions must be configured with High Safety (Trusted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042257
+            stig "IE 11"
+            stig_rule "SV-223030r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI092-IE11" {
+        name "Anti-Malware programs against ActiveX controls must be run for the Trusted Sites zone"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042362
+            stig "IE 11"
+            stig_rule "SV-223031r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1000-IE11" {
+        name "Dragging of content from different domains within a window must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042258
+            stig "IE 11"
+            stig_rule "SV-223032r1117169_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1005-IE11" {
+        name "Dragging of content from different domains across windows must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042259
+            stig "IE 11"
+            stig_rule "SV-223033r1117169_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1010-IE11" {
+        name "Internet Explorer Processes Restrict ActiveX Install must be enforced (Explorer)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042260
+            stig "IE 11"
+            stig_rule "SV-223034r960921_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1020-IE11" {
+        name "Internet Explorer Processes Restrict ActiveX Install must be enforced (iexplore)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042261
+            stig "IE 11"
+            stig_rule "SV-223035r960921_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1025-IE11" {
+        name "Dragging of content from different domains within a window must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042262
+            stig "IE 11"
+            stig_rule "SV-223036r1117169_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1046-IE11" {
+        name "Anti-Malware programs against ActiveX controls must be run for the Internet zone"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042358
+            stig "IE 11"
+            stig_rule "SV-223037r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1051-IE11" {
+        name "Anti-Malware programs against ActiveX controls must be run for the Restricted Sites zone"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042361
+            stig "IE 11"
+            stig_rule "SV-223038r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1060-IE11" {
+        name "Prevent bypassing SmartScreen Filter warnings must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042363
+            stig "IE 11"
+            stig_rule "SV-223039r961194_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1065-IE11" {
+        name "Prevent bypassing SmartScreen Filter warnings about files that are not commonly downloaded from the internet must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042364
+            stig "IE 11"
+            stig_rule "SV-223040r961089_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1070-IE11" {
+        name "Prevent per-user installation of ActiveX controls must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042365
+            stig "IE 11"
+            stig_rule "SV-223041r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1075-IE11" {
+        name "Prevent ignoring certificate errors option must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042366
+            stig "IE 11"
+            stig_rule "SV-223042r961596_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1080-IE11" {
+        name "Turn on SmartScreen Filter scan option for the Internet Zone must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042367
+            stig "IE 11"
+            stig_rule "SV-223043r961194_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1085-IE11" {
+        name "Turn on SmartScreen Filter scan option for the Restricted Sites Zone must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042368
+            stig "IE 11"
+            stig_rule "SV-223044r961194_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1090-IE11" {
+        name "The Initialize and script ActiveX controls not marked as safe must be disallowed (Intranet Zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042369
+            stig "IE 11"
+            stig_rule "SV-223045r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1095-IE11" {
+        name "The Initialize and script ActiveX controls not marked as safe must be disallowed (Trusted Sites Zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042370
+            stig "IE 11"
+            stig_rule "SV-223046r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1100-IE11" {
+        name "Allow Fallback to SSL 3.0 (Internet Explorer) must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042371
+            stig "IE 11"
+            stig_rule "SV-250541r1117186_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1105-IE11" {
+        name "Run once selection for running outdated ActiveX controls must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042372
+            stig "IE 11"
+            stig_rule "SV-223048r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1110-IE11" {
+        name "Enabling outdated ActiveX controls for Internet Explorer must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042373
+            stig "IE 11"
+            stig_rule "SV-223049r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1115-IE11" {
+        name "Use of the Tabular Data Control (TDC) ActiveX control must be disabled for the Internet Zone"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042374
+            stig "IE 11"
+            stig_rule "SV-223050r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI112-IE11" {
+        name "The Download signed ActiveX controls property must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042263
+            stig "IE 11"
+            stig_rule "SV-223051r961089_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1120-IE11" {
+        name "Use of the Tabular Data Control (TDC) ActiveX control must be disabled for the Restricted Sites Zone"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042375
+            stig "IE 11"
+            stig_rule "SV-223052r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1125-IE11" {
+        name "VBScript must not be allowed to run in Internet Explorer (Internet zone) - Internet zone"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042376
+            stig "IE 11"
+            stig_rule "SV-223053r961089_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI113-IE11" {
+        name "The Download unsigned ActiveX controls property must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042264
+            stig "IE 11"
+            stig_rule "SV-223054r961089_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1130-IE11" {
+        name "VBScript must not be allowed to run in Internet Explorer (Restricted Sites zone) - Restricted Sites zone"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042377
+            stig "IE 11"
+            stig_rule "SV-223055r961089_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI1135-IE11" {
+        name "Internet Explorer Development Tools Must Be Disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042378
+            stig "IE 11"
+            stig_rule "SV-223056r961167_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI114-IE11" {
+        name "The Initialize and script ActiveX controls not marked as safe property must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042265
+            stig "IE 11"
+            stig_rule "SV-223057r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI115-IE11" {
+        name "ActiveX controls and plug-ins must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042266
+            stig "IE 11"
+            stig_rule "SV-223058r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI116-IE11" {
+        name "ActiveX controls marked safe for scripting must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042267
+            stig "IE 11"
+            stig_rule "SV-223059r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI119-IE11" {
+        name "File downloads must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042268
+            stig "IE 11"
+            stig_rule "SV-223060r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI121-IE11" {
+        name "Java permissions must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042269
+            stig "IE 11"
+            stig_rule "SV-223061r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI122-IE11" {
+        name "Accessing data sources across domains must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042270
+            stig "IE 11"
+            stig_rule "SV-223062r1117169_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI123-IE11" {
+        name "The Allow META REFRESH property must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042271
+            stig "IE 11"
+            stig_rule "SV-223063r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI126-IE11" {
+        name "Functionality to drag and drop or copy and paste files must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042272
+            stig "IE 11"
+            stig_rule "SV-223064r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI128-IE11" {
+        name "Launching programs and files in IFRAME must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042273
+            stig "IE 11"
+            stig_rule "SV-223065r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI129-IE11" {
+        name "Navigating windows and frames across different domains must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042274
+            stig "IE 11"
+            stig_rule "SV-223066r1117169_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI132-IE11" {
+        name "Userdata persistence must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042275
+            stig "IE 11"
+            stig_rule "SV-223067r961128_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI133-IE11" {
+        name "Active scripting must be disallowed (Restricted Sites Zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042276
+            stig "IE 11"
+            stig_rule "SV-223068r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI134-IE11" {
+        name "Clipboard operations via script must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042277
+            stig "IE 11"
+            stig_rule "SV-223069r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI136-IE11" {
+        name "Logon options must be configured and enforced (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042278
+            stig "IE 11"
+            stig_rule "SV-223070r1043178_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI300-IE11" {
+        name "Configuring History setting must be set to 40 days"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042279
+            stig "IE 11"
+            stig_rule "SV-223071r960879_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI318-IE11" {
+        name "Internet Explorer must be set to disallow users to add/delete sites"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042280
+            stig "IE 11"
+            stig_rule "SV-223072r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI319-IE11" {
+        name "Internet Explorer must be configured to disallow users to change policies"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042281
+            stig "IE 11"
+            stig_rule "SV-223073r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI320-IE11" {
+        name "Internet Explorer must be configured to use machine settings"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042282
+            stig "IE 11"
+            stig_rule "SV-223074r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI325-IE11" {
+        name "Security checking features must be enforced"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042283
+            stig "IE 11"
+            stig_rule "SV-223075r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI350-IE11" {
+        name "Software must be disallowed to run or install with invalid signatures"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042284
+            stig "IE 11"
+            stig_rule "SV-223076r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI356-IE11" {
+        name "The 64-bit tab processes, when running in Enhanced Protected Mode on 64-bit versions of Windows, must be turned on"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042357
+            stig "IE 11"
+            stig_rule "SV-223077r961131_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI365-IE11" {
+        name "Checking for server certificate revocation must be enforced"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042285
+            stig "IE 11"
+            stig_rule "SV-223078r961038_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI370-IE11" {
+        name "Checking for signatures on downloaded programs must be enforced"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042286
+            stig "IE 11"
+            stig_rule "SV-223079r960954_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI375-IE11" {
+        name "All network paths (UNCs) for Intranet sites must be disallowed"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042287
+            stig "IE 11"
+            stig_rule "SV-223080r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI385-IE11" {
+        name "Script-initiated windows without size or position constraints must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042288
+            stig "IE 11"
+            stig_rule "SV-223081r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI390-IE11" {
+        name "Script-initiated windows without size or position constraints must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042289
+            stig "IE 11"
+            stig_rule "SV-223082r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI395-IE11" {
+        name "Scriptlets must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042290
+            stig "IE 11"
+            stig_rule "SV-223083r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI415-IE11" {
+        name "Automatic prompting for file downloads must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042291
+            stig "IE 11"
+            stig_rule "SV-223084r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI425-IE11" {
+        name "Java permissions must be disallowed (Local Machine zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042292
+            stig "IE 11"
+            stig_rule "SV-223085r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI426-IE11" {
+        name "Anti-Malware programs against ActiveX controls must be run for the Local Machine zone"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042360
+            stig "IE 11"
+            stig_rule "SV-223086r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI430-IE11" {
+        name "Java permissions must be disallowed (Locked Down Local Machine zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042293
+            stig "IE 11"
+            stig_rule "SV-223087r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI435-IE11" {
+        name "Java permissions must be disallowed (Locked Down Intranet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042294
+            stig "IE 11"
+            stig_rule "SV-223088r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI440-IE11" {
+        name "Java permissions must be disallowed (Locked Down Trusted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042295
+            stig "IE 11"
+            stig_rule "SV-223089r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI450-IE11" {
+        name "Java permissions must be disallowed (Locked Down Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042296
+            stig "IE 11"
+            stig_rule "SV-223090r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI455-IE11" {
+        name "XAML files must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042297
+            stig "IE 11"
+            stig_rule "SV-223091r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI460-IE11" {
+        name "XAML files must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042298
+            stig "IE 11"
+            stig_rule "SV-223092r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI485-IE11" {
+        name "Protected Mode must be enforced (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042299
+            stig "IE 11"
+            stig_rule "SV-223093r961131_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI490-IE11" {
+        name "Protected Mode must be enforced (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042300
+            stig "IE 11"
+            stig_rule "SV-223094r961131_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI495-IE11" {
+        name "Pop-up Blocker must be enforced (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042301
+            stig "IE 11"
+            stig_rule "SV-223095r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI500-IE11" {
+        name "Pop-up Blocker must be enforced (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042302
+            stig "IE 11"
+            stig_rule "SV-223096r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI515-IE11" {
+        name "Websites in less privileged web content zones must be prevented from navigating into the Internet zone"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042303
+            stig "IE 11"
+            stig_rule "SV-223097r1117169_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI520-IE11" {
+        name "Websites in less privileged web content zones must be prevented from navigating into the Restricted Sites zone"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042304
+            stig "IE 11"
+            stig_rule "SV-223098r1117169_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI575-IE11" {
+        name "Allow binary and script behaviors must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042305
+            stig "IE 11"
+            stig_rule "SV-223099r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI580-IE11" {
+        name "Automatic prompting for file downloads must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042306
+            stig "IE 11"
+            stig_rule "SV-223100r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI590-IE11" {
+        name "Internet Explorer Processes for MIME handling must be enforced. (Reserved)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042307
+            stig "IE 11"
+            stig_rule "SV-223101r961083_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI592-IE11" {
+        name "Internet Explorer Processes for MIME handling must be enforced (Explorer)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042308
+            stig "IE 11"
+            stig_rule "SV-223102r961083_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI594-IE11" {
+        name "Internet Explorer Processes for MIME handling must be enforced (iexplore)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042309
+            stig "IE 11"
+            stig_rule "SV-223103r961083_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI595-IE11" {
+        name "Internet Explorer Processes for MIME sniffing must be enforced (Reserved)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042310
+            stig "IE 11"
+            stig_rule "SV-223104r961083_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI596-IE11" {
+        name "Internet Explorer Processes for MIME sniffing must be enforced (Explorer)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042311
+            stig "IE 11"
+            stig_rule "SV-223105r961083_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI597-IE11" {
+        name "Internet Explorer Processes for MIME sniffing must be enforced (iexplore)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042312
+            stig "IE 11"
+            stig_rule "SV-223106r961083_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI599-IE11" {
+        name "Internet Explorer Processes for MK protocol must be enforced (Reserved)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042313
+            stig "IE 11"
+            stig_rule "SV-223107r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI600-IE11" {
+        name "Internet Explorer Processes for MK protocol must be enforced (Explorer)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042314
+            stig "IE 11"
+            stig_rule "SV-223108r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI605-IE11" {
+        name "Internet Explorer Processes for MK protocol must be enforced (iexplore)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042315
+            stig "IE 11"
+            stig_rule "SV-223109r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI610-IE11" {
+        name "Internet Explorer Processes for Zone Elevation must be enforced (Reserved)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042316
+            stig "IE 11"
+            stig_rule "SV-223110r961131_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI612-IE11" {
+        name "Internet Explorer Processes for Zone Elevation must be enforced (Explorer)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042317
+            stig "IE 11"
+            stig_rule "SV-223111r961131_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI614-IE11" {
+        name "Internet Explorer Processes for Zone Elevation must be enforced (iexplore)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042318
+            stig "IE 11"
+            stig_rule "SV-223112r961131_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI630-IE11" {
+        name "Internet Explorer Processes for Restrict File Download must be enforced (Reserved)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042319
+            stig "IE 11"
+            stig_rule "SV-223113r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI635-IE11" {
+        name "Internet Explorer Processes for Restrict File Download must be enforced (Explorer)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042320
+            stig "IE 11"
+            stig_rule "SV-223114r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI640-IE11" {
+        name "Internet Explorer Processes for Restrict File Download must be enforced (iexplore)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042321
+            stig "IE 11"
+            stig_rule "SV-223115r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI645-IE11" {
+        name "Internet Explorer Processes for restricting pop-up windows must be enforced (Reserved)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042322
+            stig "IE 11"
+            stig_rule "SV-223116r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI647-IE11" {
+        name "Internet Explorer Processes for restricting pop-up windows must be enforced (Explorer)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042323
+            stig "IE 11"
+            stig_rule "SV-223117r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI649-IE11" {
+        name "Internet Explorer Processes for restricting pop-up windows must be enforced (iexplore)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042324
+            stig "IE 11"
+            stig_rule "SV-223118r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI650-IE11" {
+        name ".NET Framework-reliant components not signed with Authenticode must be disallowed to run (Restricted Sites Zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042325
+            stig "IE 11"
+            stig_rule "SV-223119r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI655-IE11" {
+        name ".NET Framework-reliant components signed with Authenticode must be disallowed to run (Restricted Sites Zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042326
+            stig "IE 11"
+            stig_rule "SV-223120r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI670-IE11" {
+        name "Scripting of Java applets must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042327
+            stig "IE 11"
+            stig_rule "SV-223121r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI715-IE11" {
+        name "Crash Detection management must be enforced"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042329
+            stig "IE 11"
+            stig_rule "SV-223123r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI725-IE11" {
+        name "Turn on the auto-complete feature for user names and passwords on forms must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042330
+            stig "IE 11"
+            stig_rule "SV-223124r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI740-IE11" {
+        name "Managing SmartScreen Filter use must be enforced"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042331
+            stig "IE 11"
+            stig_rule "SV-223125r961083_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI760-IE11" {
+        name "Browser must retain history on exit"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042332
+            stig "IE 11"
+            stig_rule "SV-223126r960879_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI770-IE11" {
+        name "Deleting websites that the user has visited must be disallowed"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042333
+            stig "IE 11"
+            stig_rule "SV-223127r960879_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI780-IE11" {
+        name "InPrivate Browsing must be disallowed"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042334
+            stig "IE 11"
+            stig_rule "SV-223128r960864_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI800-IE11" {
+        name "Scripting of Internet Explorer WebBrowser control property must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042335
+            stig "IE 11"
+            stig_rule "SV-223129r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI810-IE11" {
+        name "When uploading files to a server, the local directory path must be excluded (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042336
+            stig "IE 11"
+            stig_rule "SV-223130r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI815-IE11" {
+        name "Internet Explorer Processes for Notification Bars must be enforced (Reserved)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042337
+            stig "IE 11"
+            stig_rule "SV-223131r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI820-IE11" {
+        name "Security Warning for unsafe files must be set to prompt (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042338
+            stig "IE 11"
+            stig_rule "SV-223132r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI825-IE11" {
+        name "Internet Explorer Processes for Notification Bars must be enforced (Explorer)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042339
+            stig "IE 11"
+            stig_rule "SV-223133r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI830-IE11" {
+        name "ActiveX controls without prompt property must be used in approved domains only (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042340
+            stig "IE 11"
+            stig_rule "SV-223134r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI835-IE11" {
+        name "Internet Explorer Processes for Notification Bars must be enforced (iexplore)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042341
+            stig "IE 11"
+            stig_rule "SV-223135r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI840-IE11" {
+        name "Cross-Site Scripting Filter must be enforced (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042342
+            stig "IE 11"
+            stig_rule "SV-223136r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI850-IE11" {
+        name "Scripting of Internet Explorer WebBrowser Control must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042343
+            stig "IE 11"
+            stig_rule "SV-223137r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI860-IE11" {
+        name "When uploading files to a server, the local directory path must be excluded (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042344
+            stig "IE 11"
+            stig_rule "SV-223138r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI870-IE11" {
+        name "Security Warning for unsafe files must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042345
+            stig "IE 11"
+            stig_rule "SV-223139r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI880-IE11" {
+        name "ActiveX controls without prompt property must be used in approved domains only (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042346
+            stig "IE 11"
+            stig_rule "SV-223140r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI890-IE11" {
+        name "Cross-Site Scripting Filter property must be enforced (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042347
+            stig "IE 11"
+            stig_rule "SV-223141r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI900-IE11" {
+        name "Internet Explorer Processes Restrict ActiveX Install must be enforced (Reserved)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042348
+            stig "IE 11"
+            stig_rule "SV-223142r960921_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI910-IE11" {
+        name "Status bar updates via script must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042349
+            stig "IE 11"
+            stig_rule "SV-223143r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI920-IE11" {
+        name ".NET Framework-reliant components not signed with Authenticode must be disallowed to run (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042350
+            stig "IE 11"
+            stig_rule "SV-223144r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI930-IE11" {
+        name ".NET Framework-reliant components signed with Authenticode must be disallowed to run (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042351
+            stig "IE 11"
+            stig_rule "SV-223145r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI940-IE11" {
+        name "Scriptlets must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042352
+            stig "IE 11"
+            stig_rule "SV-223146r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI950-IE11" {
+        name "Status bar updates via script must be disallowed (Restricted Sites zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042353
+            stig "IE 11"
+            stig_rule "SV-223147r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI985-IE11" {
+        name "When Enhanced Protected Mode is enabled, ActiveX controls must be disallowed to run in Protected Mode"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042354
+            stig "IE 11"
+            stig_rule "SV-223148r961863_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTBI990-IE11" {
+        name "Dragging of content from different domains across windows must be disallowed (Internet zone)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1042355
+            stig "IE 11"
+            stig_rule "SV-223149r1117169_rule"
+        }
+
+        notes ""
+    }
+}

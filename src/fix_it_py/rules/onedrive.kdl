@@ -1,0 +1,217 @@
+rules {
+    rule id="DTOO607" {
+        name "The use of personal accounts for OneDrive synchronization must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\OneDrive"#
+                value_name "DisablePersonalSync"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1041288
+            stig "Microsoft OneDrive"
+            stig_rule "SV-230564r960963_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTOO104" {
+        name "Disabling of user name and password syntax from being used in URLs must be enforced"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_HTTP_USERNAME_PASSWORD_DISABLE"#
+                value_name "groove.exe"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1041278
+            stig "Microsoft OneDrive"
+            stig_rule "SV-215529r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTOO117" {
+        name "Saved from URL mark to assure Internet zone processing must be enforced"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_UNC_SAVEDFILECHECK"#
+                value_name "groove.exe"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1041279
+            stig "Microsoft OneDrive"
+            stig_rule "SV-215531r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTOO123" {
+        name "Navigation to URLs embedded in Office products must be blocked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_VALIDATE_NAVIGATE_URL"#
+                value_name "groove.exe"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1041280
+            stig "Microsoft OneDrive"
+            stig_rule "SV-215532r961092_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTOO124" {
+        name "Scripted Window Security must be enforced"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_WINDOW_RESTRICTIONS"#
+                value_name "groove.exe"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1041281
+            stig "Microsoft OneDrive"
+            stig_rule "SV-215533r960921_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTOO126" {
+        name "Add-on Management functionality must be allowed"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ADDON_MANAGEMENT"#
+                value_name "groove.exe"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1041282
+            stig "Microsoft OneDrive"
+            stig_rule "SV-215534r961086_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTOO132" {
+        name "File Downloads must be configured for proper restrictions"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_FILEDOWNLOAD"#
+                value_name "groove.exe"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1041284
+            stig "Microsoft OneDrive"
+            stig_rule "SV-215536r961089_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTOO209" {
+        name "Protection from zone elevation must be enforced"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_ZONE_ELEVATION"#
+                value_name "groove.exe"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1041285
+            stig "Microsoft OneDrive"
+            stig_rule "SV-215537r960921_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="DTOO211" {
+        name "ActiveX Installs must be configured for proper restriction"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"Software\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_RESTRICT_ACTIVEXINSTALL"#
+                value_name "groove.exe"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1041286
+            stig "Microsoft OneDrive"
+            stig_rule "SV-215538r961779_rule"
+        }
+
+        notes ""
+    }
+}

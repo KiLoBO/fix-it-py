@@ -1,0 +1,1121 @@
+rules {
+    rule id="WN11-00-000155" {
+        name "The Windows PowerShell 2.0 feature must be disabled on the system"
+        severity "high"
+
+        fix {
+            risk "low"
+            command {
+                cmd #"Disable-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2Root"#
+            }
+            
+            command {
+                cmd #"Disable-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2"#
+            }
+        }
+
+        references {
+            plugin_id 1041295
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253285r1153425_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-00-000395" {
+        name "Windows 11 must not have portproxy enabled or in use"
+        severity "high"
+
+        fix {
+            risk "low"
+            command {
+                cmd #"netsh interface portproxy delete"#
+            }
+        }
+
+        references {
+            plugin_id 1037403
+            stig "Microsoft Windows 11"
+            stig_rule "SV-257592r991589_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-00-000400" {
+        name "All Wi-Fi Direct adapters must be disabled on the system"
+        severity "high"
+
+        fix {
+            risk "low"
+            command {
+                cmd #"Get-NetAdapter -InterfaceDescription "Microsoft Wi-Fi Direct*" -IncludeHidden | Disable-NetAdapter -Confirm:$false"#
+            }
+        }
+
+        references {
+            plugin_id 1043911
+            stig "Microsoft Windows 11"
+            stig_rule "SV-288475r1256669_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000010" {
+        name "The display of slide shows on the lock screen must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\Personalization"#
+                value_name "NoLockScreenSlideshow"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1037251
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253352r958478_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000039" {
+        name "Run as different user must be removed from context menus"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Classes\batfile\shell\runasuser"#
+                value_name "SuppressionPolicy"
+                value 4096
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Classes\cmdfile\shell\runasuser"#
+                value_name "SuppressionPolicy"
+                value 4096
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Classes\exefile\shell\runasuser"#
+                value_name "SuppressionPolicy"
+                value 4096
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Classes\mscfile\shell\runasuser"#
+                value_name "SuppressionPolicy"
+                value 4096
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1037411
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253359r958478_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000050" {
+        name "Hardened UNC Paths must be defined to require mutual authentication and integrity for at least the \\\\*\\SYSVOL and \\\\*\\NETLOGON shares"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths"#
+                value_name #"\\*\NETLOGON"#
+                value "RequireMutualAuthentication=1, RequireIntegrity=1"
+                value_type "String"
+            }
+
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths"#
+                value_name #"\\*\SYSVOL"#
+                value "RequireMutualAuthentication=1, RequireIntegrity=1"
+                value_type "String"
+            }
+        }
+
+        references {
+            plugin_id 1037412
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253362r991589_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000085" {
+        name "Early Launch Antimalware, Boot-Start Driver Initialization Policy must prevent boot drivers"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SYSTEM\CurrentControlSet\Policies\EarlyLaunch"#
+                value_name "DriverLoadPolicy"
+                value 3
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1037272
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253372r991589_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000090" {
+        name "Group Policy objects must be reprocessed even if they have not changed"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}"#
+                value_name "NoGPOListChanges"
+                value 0
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1037273
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253373r991589_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000100" {
+        name "Downloading print driver packages over HTTP must be prevented"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows NT\Printers"#
+                value_name "DisableWebPnPDownload"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1037275
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253374r958478_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000105" {
+        name "Web publishing and online ordering wizards must be prevented from downloading a list of providers"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer"#
+                value_name "NoWebServices"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1037278
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253375r958478_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000110" {
+        name "Printing over HTTP must be prevented"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows NT\Printers"#
+                value_name "DisableHTTPPrinting"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1037279
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253376r958478_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000145" {
+        name "Users must be prompted for a password on resume from sleep (on battery)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51"#
+                value_name "DCSettingIndex"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1040204
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253380r1051049_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000150" {
+        name "The user must be prompted for a password on resume from sleep (plugged in)"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51"#
+                value_name "ACSettingIndex"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1040205
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253381r1051050_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000195" {
+        name "Enhanced anti-spoofing for facial recognition must be enabled on Windows 11"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Biometrics\FacialFeatures"#
+                value_name "EnhancedAntiSpoofing"
+                value 1
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Microsoft\Policies\PassportForWork\Biometrics"#
+                value_name "FacialFeaturesUseEnhancedAntiSpoofing"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1043926
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253389r1256673_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000206" {
+        name "Windows Update must not obtain updates from other PCs on the internet"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization"#
+                value_name "DODownloadMode"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1043913
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253394r1256679_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000252" {
+        name "Windows 11 must be configured to disable Windows Game Recording and Broadcasting"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows\GameDVR"#
+                value_name "AllowGameDVR"
+                value 0
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Microsoft\PolicyManager\current\device\ApplicationManagement"#
+                value_name "AllowGameDVR"
+                value 0
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1043914
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253399r1256682_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000255" {
+        name "The use of a hardware security device with Windows Hello for Business must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\PassportForWork"#
+                value_name "RequireSecurityDevice"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1037318
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253400r991589_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000260" {
+        name "Windows 11 must be configured to require a minimum PIN length of six characters or greater"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\PassportForWork\PINComplexity"#
+                value_name "MinimumPINLength"
+                value 6
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1043847
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253401r1210296_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000270" {
+        name "Passwords must not be saved in the Remote Desktop Client"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services"#
+                value_name "DisablePasswordSaving"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1040206
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253402r1051051_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000275" {
+        name "Local drives must be prevented from sharing with Remote Desktop Session Hosts"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services"#
+                value_name "fDisableCdm"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1041201
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253403r1137695_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000280" {
+        name "Remote Desktop Services must always prompt a client for passwords upon connection"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services"#
+                value_name "fPromptForPassword"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1040207
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253404r1051052_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000285" {
+        name "The Remote Desktop Session Host must require secure RPC communications"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services"#
+                value_name "fEncryptRPCTraffic"
+                value 1
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1037324
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253405r991554_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000290" {
+        name "Remote Desktop Services must be configured with the client connection encryption set to the required level"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive "HKLM"
+                path #"SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services"#
+                value_name "MinEncryptionLevel"
+                value 3
+                value_type "DWord"
+            }
+        }
+
+        references {
+            plugin_id 1037326
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253406r958408_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000295" {
+        name "Attachments must be prevented from being downloaded from RSS feeds"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1037327
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253407r991589_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000305" {
+        name "Indexing of encrypted files must be turned off"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1043848
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253409r1210297_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000310" {
+        name "Users must be prevented from changing installation options"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040208
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253410r1051053_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000315" {
+        name "The Windows Installer feature \\'Always install with elevated privileges\\' must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040209
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253411r1051054_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000325" {
+        name "Automatically signing in the last interactive user after a system-initiated restart must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1037171
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253413r991591_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000326" {
+        name "PowerShell script block logging must be enabled on Windows 11"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1037266
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253414r958422_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000330" {
+        name "The Windows Remote Management (WinRM) client must not use Basic authentication"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1037172
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253416r958510_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000335" {
+        name "The Windows Remote Management (WinRM) client must not allow unencrypted traffic"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1037175
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253417r958848_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000345" {
+        name "The Windows Remote Management (WinRM) service must not use Basic authentication"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1037177
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253418r958510_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000350" {
+        name "The Windows Remote Management (WinRM) service must not allow unencrypted traffic"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1037187
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253419r958850_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000355" {
+        name "The Windows Remote Management (WinRM) service must not store RunAs credentials"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1040210
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253420r1051055_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000360" {
+        name "The Windows Remote Management (WinRM) client must not use Digest authentication"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1037176
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253421r958510_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000365" {
+        name "Windows 11 must be configured to prevent Windows apps from being activated by voice while the system is locked"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1043916
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253422r1256685_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000370" {
+        name "The convenience PIN for Windows 11 must be disabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1037294
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253423r958478_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000385" {
+        name "Windows Ink Workspace must be configured to disallow access above the lock"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1043850
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253424r1210299_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-CC-000391" {
+        name "Internet Explorer must be disabled for Windows 11"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1037416
+            stig "Microsoft Windows 11"
+            stig_rule "SV-256893r958552_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-EP-000310" {
+        name "Windows 11 Kernel (Direct Memory Access) DMA Protection must be enabled"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1037400
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253426r991580_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-PK-000015" {
+        name "The DoW Interoperability Root CA cross-certificates must be installed in the Untrusted Certificates Store on unclassified systems"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1043919
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253429r1256662_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-PK-000020" {
+        name "The US DoW CCEB Interoperability Root CA cross-certificates must be installed in the Untrusted Certificates Store on unclassified systems"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1043920
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253430r1256665_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-SO-000230" {
+        name "The system must be configured to use FIPS-compliant algorithms for encryption, hashing, and signing"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1043852
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253466r1210303_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-SO-000280" {
+        name "Passwords for enabled local Administrator accounts must be changed at least every 60 days"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1043853
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253476r1210304_rule"
+        }
+
+        notes ""
+    }
+
+    rule id="WN11-UC-000015" {
+        name "Toast notifications to the lock screen must be turned off"
+        severity "high"
+
+        fix {
+            risk "low"
+            registry {
+                hive ""
+                path #""#
+                value_name ""
+                value 
+                value_type ""
+            }
+        }
+
+        references {
+            plugin_id 1037353
+            stig "Microsoft Windows 11"
+            stig_rule "SV-253477r958478_rule"
+        }
+
+        notes ""
+    }
+}

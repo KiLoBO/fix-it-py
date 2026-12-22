@@ -1,0 +1,342 @@
+Plugin,Rule Title,stig_id,rule_id,stig_title,Severity
+1043853,Passwords for enabled local Administrator accounts must be changed at least every 60 days,WN11-SO-000280,SV-253476r1210304_rule,Microsoft_Windows_11_STIG,High
+1043914,Windows 11 must be configured to disable Windows Game Recording and Broadcasting,WN11-CC-000252,SV-253399r1256682_rule,Microsoft_Windows_11_STIG,High
+1043911,All Wi-Fi Direct adapters must be disabled on the system,WN11-00-000400,SV-288475r1256669_rule,Microsoft_Windows_11_STIG,High
+1028141,Adobe Acrobat Pro DC Continuous periodic downloading of Adobe European certificates must be disabled,AADC-CN-000990,SV-213126r766535_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028154,Adobe Acrobat Pro DC Continuous Periodic downloading of Adobe certificates must be disabled,AADC-CN-001320,SV-213138r766568_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1037353,Toast notifications to the lock screen must be turned off,WN11-UC-000015,SV-253477r958478_rule,Microsoft_Windows_11_STIG,High
+1040891,Macros must be blocked from running in Access files from the Internet,O365-AC-000001,SV-223280r961050_rule,MS_Office_365_ProPlus_STIG,High
+1040892,Trust Bar Notifications for unsigned application add-ins in Access must be disabled and blocked,O365-AC-000002,SV-223281r1016166_rule,MS_Office_365_ProPlus_STIG,High
+1040893,VBA macros not digitally signed must be blocked in Access,O365-AC-000003,SV-223282r1082349_rule,MS_Office_365_ProPlus_STIG,High
+1040894,The Macro Runtime Scan Scope must be enabled for all documents,O365-CO-000001,SV-223284r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040895,Document metadata for rights managed Office Open XML files must be protected,O365-CO-000002,SV-223285r1067544_rule,MS_Office_365_ProPlus_STIG,High
+1040896,The Office client must be prevented from polling the SharePoint Server for published links,O365-CO-000003,SV-223286r960963_rule,MS_Office_365_ProPlus_STIG,High
+1040897,ActiveX Controls must be initialized in Safe Mode,O365-CO-000005,SV-223288r961779_rule,MS_Office_365_ProPlus_STIG,High
+1040898,Macros in all Office applications that are opened programmatically by another application must be opened based upon macro security level,O365-CO-000006,SV-223289r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040899,Trust Bar notifications must be configured to display information in the Message Bar about the content that has been automatically blocked,O365-CO-000007,SV-223290r1016167_rule,MS_Office_365_ProPlus_STIG,High
+1040900,Office applications must be configured to specify encryption type in password-protected Office 97-2003 files,O365-CO-000008,SV-223291r961128_rule,MS_Office_365_ProPlus_STIG,High
+1040901,Office applications must be configured to specify encryption type in password-protected Office Open XML files,O365-CO-000009,SV-223292r961128_rule,MS_Office_365_ProPlus_STIG,High
+1040902,Users must be prevented from creating new trusted locations in the Trust Center,O365-CO-000010,SV-223293r961353_rule,MS_Office_365_ProPlus_STIG,High
+1040903,Office applications must not load XML expansion packs with Smart Documents,O365-CO-000012,SV-223294r961863_rule,MS_Office_365_ProPlus_STIG,High
+1040906,Trusted Locations on the network must be disabled in Excel,O365-EX-000001,SV-223310r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040907,VBA Macros not digitally signed must be blocked in Excel,O365-EX-000002,SV-223311r960963_rule,MS_Office_365_ProPlus_STIG,High
+1040908,Dynamic Data Exchange (DDE) server launch in Excel must be blocked,O365-EX-000003,SV-223312r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040909,Dynamic Data Exchange (DDE) server lookup in Excel must be blocked,O365-EX-000004,SV-223313r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040910,Open/save of dBase III / IV format files must be blocked,O365-EX-000005,SV-223314r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040911,Open/save of Dif and Sylk format files must be blocked,O365-EX-000006,SV-223315r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040912,Open/save of Excel 2 macrosheets and add-in files must be blocked,O365-EX-000007,SV-223316r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040913,Open/save of Excel 2 worksheets must be blocked,O365-EX-000008,SV-223317r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040914,Open/save of Excel 3 macrosheets and add-in files must be blocked,O365-EX-000009,SV-223318r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040915,Open/save of Excel 3 worksheets must be blocked,O365-EX-000010,SV-223319r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040916,Open/save of Excel 4 macrosheets and add-in files must be blocked,O365-EX-000011,SV-223320r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040917,Open/save of Excel 4 workbooks must be blocked,O365-EX-000012,SV-223321r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040918,Open/save of Excel 4 worksheets must be blocked,O365-EX-000013,SV-223322r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040919,Open/save of Excel 95 workbooks must be blocked,O365-EX-000014,SV-223323r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040920,Open/save of Excel 95-97 workbooks and templates must be blocked,O365-EX-000015,SV-223324r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040921,The default file block behavior must be set to not open blocked files in Excel,O365-EX-000016,SV-223325r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040922,Open/save of Web pages and Excel 2003 XML spreadsheets must be blocked,O365-EX-000017,SV-223326r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040923,Extraction options must be blocked when opening corrupt Excel workbooks,O365-EX-000018,SV-223327r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040924,Updating of links in Excel must be prompted and not automatic,O365-EX-000019,SV-223328r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040925,Loading of pictures from Web pages not created in Excel must be disabled,O365-EX-000020,SV-223329r961779_rule,MS_Office_365_ProPlus_STIG,High
+1040926,AutoRepublish in Excel must be disabled,O365-EX-000021,SV-223330r961863_rule,MS_Office_365_ProPlus_STIG,High
+1040927,AutoRepublish warning alert in Excel must be enabled,O365-EX-000022,SV-223331r961863_rule,MS_Office_365_ProPlus_STIG,High
+1040928,File extensions must be enabled to match file types in Excel,O365-EX-000023,SV-223332r961863_rule,MS_Office_365_ProPlus_STIG,High
+1040930,File validation in Excel must be enabled,O365-EX-000025,SV-223334r960921_rule,MS_Office_365_ProPlus_STIG,High
+1040932,Macros must be blocked from running in Excel files from the Internet,O365-EX-000027,SV-223336r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040933,Trust Bar notification must be enabled for unsigned application add-ins in Excel and blocked,O365-EX-000028,SV-223337r1016168_rule,MS_Office_365_ProPlus_STIG,High
+1040934,Untrusted Microsoft Query files must be blocked from opening in Excel,O365-EX-000029,SV-223338r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040935,Untrusted database files must be opened in Excel in Protected View mode,O365-EX-000030,SV-223339r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040938,File attachments from Outlook must be opened in Excel in Protected mode,O365-EX-000034,SV-223343r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040941,The Exchange client authentication with Exchange servers must be enabled to use Kerberos Password Authentication,O365-OU-000001,SV-223346r961878_rule,MS_Office_365_ProPlus_STIG,High
+1040942,Outlook must use remote procedure call (RPC) encryption to communicate with Microsoft Exchange servers,O365-OU-000002,SV-223347r961878_rule,MS_Office_365_ProPlus_STIG,High
+1040943,Scripts associated with public folders must be prevented from execution in Outlook,O365-OU-000003,SV-223348r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040944,Scripts associated with shared folders must be prevented from execution in Outlook,O365-OU-000004,SV-223349r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040945,Files dragged from an Outlook e-mail to the file system must be created in ANSI format,O365-OU-000005,SV-223350r961863_rule,MS_Office_365_ProPlus_STIG,High
+1040947,Active X One-Off forms must only be enabled to load with Outlook Controls,O365-OU-000007,SV-223352r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040948,Outlook must be configured to prevent users overriding attachment security settings,O365-OU-000008,SV-223353r961353_rule,MS_Office_365_ProPlus_STIG,High
+1040949,Internet must not be included in Safe Zone for picture download in Outlook,O365-OU-000009,SV-223354r961863_rule,MS_Office_365_ProPlus_STIG,High
+1040950,The Publish to Global Address List (GAL) button must be disabled in Outlook,O365-OU-000010,SV-223355r961863_rule,MS_Office_365_ProPlus_STIG,High
+1040952,The warning about invalid digital signatures must be enabled to warn Outlook users,O365-OU-000012,SV-223357r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040953,Outlook must be configured to allow retrieving of Certificate Revocation Lists (CRLs) always when online,O365-OU-000013,SV-223358r961893_rule,MS_Office_365_ProPlus_STIG,High
+1040954,The Outlook Security Mode must be enabled to always use the Outlook Security Group Policy,O365-OU-000014,SV-223359r961863_rule,MS_Office_365_ProPlus_STIG,High
+1040955,The ability to demote attachments from Level 2 to Level 1 must be disabled,O365-OU-000015,SV-223360r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040956,The display of Level 1 attachments must be disabled in Outlook,O365-OU-000016,SV-223361r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040959,Outlook must be configured to not run scripts in forms in which the script and the layout are contained within the message,O365-OU-000019,SV-223364r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040960,"When a custom action is executed that uses the Outlook object model, Outlook must automatically deny it",O365-OU-000020,SV-223365r961779_rule,MS_Office_365_ProPlus_STIG,High
+1040961,"When an untrusted program attempts to programmatically access an Address Book using the Outlook object model, Outlook must automatically deny it",O365-OU-000021,SV-223366r961779_rule,MS_Office_365_ProPlus_STIG,High
+1040962,"When a user designs a custom form in Outlook and attempts to bind an Address Information field to a combination or formula custom field, Outlook must automatically deny it",O365-OU-000022,SV-223367r961779_rule,MS_Office_365_ProPlus_STIG,High
+1040963,"When an untrusted program attempts to use the Save As command to programmatically save an item, Outlook must automatically deny it",O365-OU-000023,SV-223368r961779_rule,MS_Office_365_ProPlus_STIG,High
+1040964,"When an untrusted program attempts to gain access to a recipient field, such as the, To- field, using the Outlook object model, Outlook must automatically deny it",O365-OU-000024,SV-223369r961779_rule,MS_Office_365_ProPlus_STIG,High
+1040965,"When an untrusted program attempts to programmatically send e-mail in Outlook using the Response method of a task or meeting request, Outlook must automatically deny it",O365-OU-000025,SV-223370r961779_rule,MS_Office_365_ProPlus_STIG,High
+1040966,"When an untrusted program attempts to send e-mail programmatically using the Outlook object model, Outlook must automatically deny it",O365-OU-000026,SV-223371r961779_rule,MS_Office_365_ProPlus_STIG,High
+1040967,Outlook must be configured to not allow hyperlinks in suspected phishing messages,O365-OU-000027,SV-223372r961863_rule,MS_Office_365_ProPlus_STIG,High
+1040968,The Security Level for macros in Outlook must be configured to Warn for signed and disable unsigned,O365-OU-000028,SV-223373r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040969,Trusted Locations on the network must be disabled in Project,O365-PR-000001,SV-223374r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040970,Project must automatically disable unsigned add-ins without informing users,O365-PR-000002,SV-223375r1016169_rule,MS_Office_365_ProPlus_STIG,High
+1040971,VBA Macros not digitally signed must be blocked in Project,O365-PR-000003,SV-223376r960963_rule,MS_Office_365_ProPlus_STIG,High
+1040972,VBA Macros not digitally signed must be blocked in PowerPoint,O365-PT-000001,SV-223377r960963_rule,MS_Office_365_ProPlus_STIG,High
+1040974,"Open/Save of PowerPoint 97-2003 presentations, shows, templates, and add-in files must be blocked",O365-PT-000003,SV-223379r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040975,The default file block behavior must be set to not open blocked files in PowerPoint,O365-PT-000004,SV-223380r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040977,File validation in PowerPoint must be enabled,O365-PT-000006,SV-223382r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040978,Macros from the Internet must be blocked from running in PowerPoint,O365-PT-000007,SV-223383r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040979,Unsigned add-ins in PowerPoint must be blocked with no Trust Bar Notification to the user,O365-PT-000008,SV-223384r1016170_rule,MS_Office_365_ProPlus_STIG,High
+1040980,Files downloaded from the Internet must be opened in Protected view in PowerPoint,O365-PT-000009,SV-223385r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040981,PowerPoint attachments opened from Outlook must be in Protected View,O365-PT-000010,SV-223386r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040982,Files in unsafe locations must be opened in Protected view in PowerPoint,O365-PT-000011,SV-223387r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040983,The use of network locations must be ignored in PowerPoint,O365-PT-000013,SV-223389r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040984,Publisher must be configured to prompt the user when another application programmatically opens a macro,O365-PU-000001,SV-223390r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040985,Publisher must automatically disable unsigned add-ins without informing users,O365-PU-000002,SV-223391r1016171_rule,MS_Office_365_ProPlus_STIG,High
+1040986,Publisher must disable all unsigned VBA macros,O365-PU-000003,SV-223392r1016172_rule,MS_Office_365_ProPlus_STIG,High
+1040987,VBA Macros not digitally signed must be blocked in Visio,O365-VI-000001,SV-223393r960963_rule,MS_Office_365_ProPlus_STIG,High
+1040988,Trusted Locations on the network must be disabled in Visio,O365-VI-000002,SV-223394r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040989,Visio must automatically disable unsigned add-ins without informing users,O365-VI-000003,SV-223395r1016173_rule,MS_Office_365_ProPlus_STIG,High
+1040990,"Visio 2000-2002 Binary Drawings, Templates and Stencils must be blocked",O365-VI-000004,SV-223396r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040991,"Visio 2003-2010 Binary Drawings, Templates and Stencils must be blocked",O365-VI-000005,SV-223397r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040992,"Visio 5.0 or earlier Binary Drawings, Templates and Stencils must be blocked",O365-VI-000006,SV-223398r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040993,Macros must be blocked from running in Visio files from the Internet,O365-VI-000007,SV-223399r961092_rule,MS_Office_365_ProPlus_STIG,High
+1040994,Word must automatically disable unsigned add-ins without informing users,O365-WD-000001,SV-223400r1016174_rule,MS_Office_365_ProPlus_STIG,High
+1040998,Word attachments opened from Outlook must be in Protected View,O365-WD-000006,SV-223405r961086_rule,MS_Office_365_ProPlus_STIG,High
+1040999,The default file block behavior must be set to not open blocked files in Word,O365-WD-000007,SV-223406r961086_rule,MS_Office_365_ProPlus_STIG,High
+1041000,Open/Save of Word 2 and earlier binary documents and templates must be blocked,O365-WD-000008,SV-223407r961086_rule,MS_Office_365_ProPlus_STIG,High
+1041001,Open/Save of Word 2000 binary documents and templates must be blocked,O365-WD-000009,SV-223408r961086_rule,MS_Office_365_ProPlus_STIG,High
+1041002,Open/Save of Word 2003 binary documents and templates must be blocked,O365-WD-000010,SV-223409r961086_rule,MS_Office_365_ProPlus_STIG,High
+1041003,Open/Save of Word 2007 and later binary documents and templates must be blocked,O365-WD-000011,SV-223410r961086_rule,MS_Office_365_ProPlus_STIG,High
+1041004,Open/Save of Word 6.0 binary documents and templates must be blocked,O365-WD-000012,SV-223411r961086_rule,MS_Office_365_ProPlus_STIG,High
+1041005,Open/Save of Word 95 binary documents and templates must be blocked,O365-WD-000013,SV-223412r961086_rule,MS_Office_365_ProPlus_STIG,High
+1041006,Open/Save of Word 97 binary documents and templates must be blocked,O365-WD-000014,SV-223413r961086_rule,MS_Office_365_ProPlus_STIG,High
+1041007,Open/Save of Word XP binary documents and templates must be blocked,O365-WD-000015,SV-223414r961086_rule,MS_Office_365_ProPlus_STIG,High
+1041008,"In Word, macros must be blocked from running, even if Enable all macros is selected in the Macro Settings section of the Trust Center",O365-WD-000016,SV-223415r961092_rule,MS_Office_365_ProPlus_STIG,High
+1041009,Trusted Locations on the network must be disabled in Word,O365-WD-000017,SV-223416r961092_rule,MS_Office_365_ProPlus_STIG,High
+1041010,VBA Macros not digitally signed must be blocked in Word,O365-WD-000018,SV-223417r960963_rule,MS_Office_365_ProPlus_STIG,High
+1041011,File validation in Word must be enabled,O365-WD-000019,SV-223418r960921_rule,MS_Office_365_ProPlus_STIG,High
+1041013,Custom user interface (UI) code must be blocked from loading in all Office applications,O365-CO-000004,SV-223287r961863_rule,MS_Office_365_ProPlus_STIG,High
+1041027,Files failing file validation must be opened in Excel in Protected view mode and disallow edits,O365-EX-000033,SV-223342r961092_rule,MS_Office_365_ProPlus_STIG,High
+1041028,"If file validation fails, files must be opened in Protected view in PowerPoint with ability to edit disabled",O365-PT-000012,SV-223388r961092_rule,MS_Office_365_ProPlus_STIG,High
+1041029,"If file validation fails, files must be opened in Protected view in Word with ability to edit disabled",O365-WD-000005,SV-223404r961086_rule,MS_Office_365_ProPlus_STIG,High
+1041288,The use of personal accounts for OneDrive synchronization must be disabled,DTOO607,SV-230564r960963_rule,Microsoft_OneDrive,High
+1041331,Sending of diagnostic data to Microsoft must be disabled,O365-CO-000028,SV-278355r1152352_rule,MS_Office_365_ProPlus_STIG,High
+1041336,The minimum encryption key length in Outlook must be at least 168,O365-OU-000011,SV-223356r1117184_rule,MS_Office_365_ProPlus_STIG,High
+1042328,AutoComplete feature for forms must be disallowed,DTBI690-IE11,SV-223122r960963_rule,IE_11_STIG,High
+1042330,Turn on the auto-complete feature for user names and passwords on forms must be disabled,DTBI725-IE11,SV-223124r960963_rule,IE_11_STIG,High
+1042103,Windows 10 must use multifactor authentication for local and network access to privileged and nonprivileged accounts,WN10-SO-000251,SV-220946r1153410_rule,MS_Windows_10_STIG,High
+1042235,User control of proxy settings must be disabled,EDGE-00-000001,SV-235719r1156558_rule,MS_Edge_STIG,High
+1028132,Adobe Acrobat Pro DC Continuous Enhanced Security for standalone mode must be enabled,AADC-CN-000205,SV-213117r766511_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028133,Adobe Acrobat Pro DC Continuous Enhanced Security for browser mode must be enabled,AADC-CN-000210,SV-213118r766514_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028135,Adobe Acrobat Pro DC Continuous access to unknown websites must be restricted,AADC-CN-000280,SV-213120r766520_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028136,Adobe Acrobat Pro DC Continuous access to websites must be blocked,AADC-CN-000285,SV-213121r766523_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028137,Adobe Acrobat Pro DC Continuous must be configured to block Flash Content,AADC-CN-000290,SV-213122r766526_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028138,The Adobe Acrobat Pro DC Continuous Send and Track plugin for Outlook must be disabled,AADC-CN-000295,SV-213123r766529_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028142,Adobe Acrobat Pro DC Continuous Protected Mode must be enabled,AADC-CN-001010,SV-213127r766538_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028145,Adobe Acrobat Pro DC Continuous Default Handler changes must be disabled,AADC-CN-001280,SV-213130r766544_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028146,Adobe Acrobat Pro DC Continuous must disable the ability to store files on Acrobat.com,AADC-CN-001285,SV-213131r766547_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028147,Adobe Acrobat Pro DC Continuous Cloud Synchronization must be disabled,AADC-CN-001290,SV-213132r766550_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028150,Adobe Acrobat Pro DC Continuous third-party web connectors must be disabled,AADC-CN-001300,SV-213134r766556_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028151,Adobe Acrobat Pro DC Continuous Webmail must be disabled,AADC-CN-001305,SV-213135r766559_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028152,The Adobe Acrobat Pro DC Continuous Welcome Screen must be disabled,AADC-CN-001310,SV-213136r766562_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1028155,Adobe Acrobat Pro DC Continuous privileged host locations must be disabled,AADC-CN-001325,SV-213139r766571_rule,Adobe_Acrobat_Pro_DC_Continuous_STIG,High
+1043792,Secure Boot must be enabled on Windows 11 systems,WN11-00-000020,SV-253257r1210281_rule,Microsoft_Windows_11_STIG,High
+1043919,The DoW Interoperability Root CA cross-certificates must be installed in the Untrusted Certificates Store on unclassified systems,WN11-PK-000015,SV-253429r1256662_rule,Microsoft_Windows_11_STIG,High
+1043920,The US DoW CCEB Interoperability Root CA cross-certificates must be installed in the Untrusted Certificates Store on unclassified systems,WN11-PK-000020,SV-253430r1256665_rule,Microsoft_Windows_11_STIG,High
+1037199,The number of allowed bad logon attempts must be configured to three or less,WN11-AC-000010,SV-253298r958388_rule,Microsoft_Windows_11_STIG,High
+1037200,Windows 11 account lockout duration must be configured to 15 minutes or greater,WN11-AC-000005,SV-253297r958736_rule,Microsoft_Windows_11_STIG,High
+1037403,Windows 11 must not have portproxy enabled or in use,WN11-00-000395,SV-257592r991589_rule,Microsoft_Windows_11_STIG,High
+1037411,Run as different user must be removed from context menus,WN11-CC-000039,SV-253359r958478_rule,Microsoft_Windows_11_STIG,High
+1037412,Hardened UNC Paths must be defined to require mutual authentication and integrity for at least the \\*\SYSVOL and \\*\NETLOGON shares,WN11-CC-000050,SV-253362r991589_rule,Microsoft_Windows_11_STIG,High
+1041295,The Windows PowerShell 2.0 feature must be disabled on the system,WN11-00-000155,SV-253285r1153425_rule,Microsoft_Windows_11_STIG,High
+1042425,The Windows 11 system must use an antivirus program,WN11-00-000045,SV-253264r1186372_rule,Microsoft_Windows_11_STIG,High
+1043839,Windows 11 systems must use either Group Policy or an approved Mobile Device Management (MDM) product to enforce STIG compliance,WN11-CC-000063,SV-268318r1210288_rule,Microsoft_Windows_11_STIG,High
+1043840,Virtualization-Based Security (VBS) must be enabled on Windows 11 with the platform security level configured to Secure Boot or Secure Boot with DMA Protection,WN11-CC-000070,SV-253369r1210289_rule,Microsoft_Windows_11_STIG,High
+1043841,Credential Guard must be running on Windows 11 systems,WN11-CC-000075,SV-253370r1210290_rule,Microsoft_Windows_11_STIG,High
+1043842,Virtualization-based protection of code integrity must be enabled,WN11-CC-000080,SV-253371r1210291_rule,Microsoft_Windows_11_STIG,High
+1043847,Windows 11 must be configured to require a minimum PIN length of six characters or greater,WN11-CC-000260,SV-253401r1210296_rule,Microsoft_Windows_11_STIG,High
+1043848,Indexing of encrypted files must be turned off,WN11-CC-000305,SV-253409r1210297_rule,Microsoft_Windows_11_STIG,High
+1043850,Windows Ink Workspace must be configured to disallow access above the lock,WN11-CC-000385,SV-253424r1210299_rule,Microsoft_Windows_11_STIG,High
+1043852,"The system must be configured to use FIPS-compliant algorithms for encryption, hashing, and signing",WN11-SO-000230,SV-253466r1210303_rule,Microsoft_Windows_11_STIG,High
+1043925,The password history must be configured to 24 passwords remembered,WN11-AC-000020,SV-253300r1256653_rule,Microsoft_Windows_11_STIG,High
+1043926,Enhanced anti-spoofing for facial recognition must be enabled on Windows 11,WN11-CC-000195,SV-253389r1256673_rule,Microsoft_Windows_11_STIG,High
+1041086,Chrome development tools must be disabled,DTBC-0068,SV-221599r961167_rule,Google_Chrome_Current_Windows,High
+1037171,Automatically signing in the last interactive user after a system-initiated restart must be disabled,WN11-CC-000325,SV-253413r991591_rule,Microsoft_Windows_11_STIG,High
+1037172,The Windows Remote Management (WinRM) client must not use Basic authentication,WN11-CC-000330,SV-253416r958510_rule,Microsoft_Windows_11_STIG,High
+1037175,The Windows Remote Management (WinRM) client must not allow unencrypted traffic,WN11-CC-000335,SV-253417r958848_rule,Microsoft_Windows_11_STIG,High
+1037176,The Windows Remote Management (WinRM) client must not use Digest authentication,WN11-CC-000360,SV-253421r958510_rule,Microsoft_Windows_11_STIG,High
+1037177,The Windows Remote Management (WinRM) service must not use Basic authentication,WN11-CC-000345,SV-253418r958510_rule,Microsoft_Windows_11_STIG,High
+1037187,The Windows Remote Management (WinRM) service must not allow unencrypted traffic,WN11-CC-000350,SV-253419r958850_rule,Microsoft_Windows_11_STIG,High
+1037266,PowerShell script block logging must be enabled on Windows 11,WN11-CC-000326,SV-253414r958422_rule,Microsoft_Windows_11_STIG,High
+1037294,The convenience PIN for Windows 11 must be disabled,WN11-CC-000370,SV-253423r958478_rule,Microsoft_Windows_11_STIG,High
+1037318,The use of a hardware security device with Windows Hello for Business must be enabled,WN11-CC-000255,SV-253400r991589_rule,Microsoft_Windows_11_STIG,High
+1037324,The Remote Desktop Session Host must require secure RPC communications,WN11-CC-000285,SV-253405r991554_rule,Microsoft_Windows_11_STIG,High
+1037326,Remote Desktop Services must be configured with the client connection encryption set to the required level,WN11-CC-000290,SV-253406r958408_rule,Microsoft_Windows_11_STIG,High
+1037327,Attachments must be prevented from being downloaded from RSS feeds,WN11-CC-000295,SV-253407r991589_rule,Microsoft_Windows_11_STIG,High
+1037400,Windows 11 Kernel (Direct Memory Access) DMA Protection must be enabled,WN11-EP-000310,SV-253426r991580_rule,Microsoft_Windows_11_STIG,High
+1037416,Internet Explorer must be disabled for Windows 11,WN11-CC-000391,SV-256893r958552_rule,Microsoft_Windows_11_STIG,High
+1040206,Passwords must not be saved in the Remote Desktop Client,WN11-CC-000270,SV-253402r1051051_rule,Microsoft_Windows_11_STIG,High
+1040207,Remote Desktop Services must always prompt a client for passwords upon connection,WN11-CC-000280,SV-253404r1051052_rule,Microsoft_Windows_11_STIG,High
+1040208,Users must be prevented from changing installation options,WN11-CC-000310,SV-253410r1051053_rule,Microsoft_Windows_11_STIG,High
+1040209,The Windows Installer feature \'Always install with elevated privileges\' must be disabled,WN11-CC-000315,SV-253411r1051054_rule,Microsoft_Windows_11_STIG,High
+1040210,The Windows Remote Management (WinRM) service must not store RunAs credentials,WN11-CC-000355,SV-253420r1051055_rule,Microsoft_Windows_11_STIG,High
+1041201,Local drives must be prevented from sharing with Remote Desktop Session Hosts,WN11-CC-000275,SV-253403r1137695_rule,Microsoft_Windows_11_STIG,High
+1043913,Windows Update must not obtain updates from other PCs on the internet,WN11-CC-000206,SV-253394r1256679_rule,Microsoft_Windows_11_STIG,High
+1043916,Windows 11 must be configured to prevent Windows apps from being activated by voice while the system is locked,WN11-CC-000365,SV-253422r1256685_rule,Microsoft_Windows_11_STIG,High
+1041278,Disabling of user name and password syntax from being used in URLs must be enforced,DTOO104,SV-215529r961092_rule,Microsoft_OneDrive,High
+1041279,Saved from URL mark to assure Internet zone processing must be enforced,DTOO117,SV-215531r961092_rule,Microsoft_OneDrive,High
+1041280,Navigation to URLs embedded in Office products must be blocked,DTOO123,SV-215532r961092_rule,Microsoft_OneDrive,High
+1041281,Scripted Window Security must be enforced,DTOO124,SV-215533r960921_rule,Microsoft_OneDrive,High
+1041282,Add-on Management functionality must be allowed,DTOO126,SV-215534r961086_rule,Microsoft_OneDrive,High
+1041284,File Downloads must be configured for proper restrictions,DTOO132,SV-215536r961089_rule,Microsoft_OneDrive,High
+1041285,Protection from zone elevation must be enforced,DTOO209,SV-215537r960921_rule,Microsoft_OneDrive,High
+1041286,ActiveX Installs must be configured for proper restriction,DTOO211,SV-215538r961779_rule,Microsoft_OneDrive,High
+1037272,"Early Launch Antimalware, Boot-Start Driver Initialization Policy must prevent boot drivers",WN11-CC-000085,SV-253372r991589_rule,Microsoft_Windows_11_STIG,High
+1037273,Group Policy objects must be reprocessed even if they have not changed,WN11-CC-000090,SV-253373r991589_rule,Microsoft_Windows_11_STIG,High
+1037275,Downloading print driver packages over HTTP must be prevented,WN11-CC-000100,SV-253374r958478_rule,Microsoft_Windows_11_STIG,High
+1037278,Web publishing and online ordering wizards must be prevented from downloading a list of providers,WN11-CC-000105,SV-253375r958478_rule,Microsoft_Windows_11_STIG,High
+1037279,Printing over HTTP must be prevented,WN11-CC-000110,SV-253376r958478_rule,Microsoft_Windows_11_STIG,High
+1040382,The Trust Providers Software Publishing State must be set to 0x23C00,APPNET0046,SV-225224r961038_rule,MS_Dot_Net_Framework,High
+1042244,Check for publishers certificate revocation must be enforced,DTBI018-IE11,SV-223016r961038_rule,IE_11_STIG,High
+1040288,Users must be prompted for a password on resume from sleep (on battery),WN10-CC-000145,SV-220821r1051027_rule,MS_Windows_10_STIG,High
+1040289,The user must be prompted for a password on resume from sleep (plugged in),WN10-CC-000150,SV-220822r1051028_rule,MS_Windows_10_STIG,High
+1040313,Passwords for enabled local Administrator accounts must be changed at least every 60 days,WN10-SO-000280,SV-220952r1051038_rule,MS_Windows_10_STIG,High
+1042268,File downloads must be disallowed (Restricted Sites zone),DTBI119-IE11,SV-223060r960963_rule,IE_11_STIG,High
+1037491,Windows 10 systems must use a BitLocker PIN with a minimum length of six digits for pre-boot authentication,WN10-00-000032,SV-220704r958552_rule,MS_Windows_10_STIG,High
+1037723,Windows 10 systems must use a BitLocker PIN for pre-boot authentication,WN10-00-000031,SV-220703r958552_rule,MS_Windows_10_STIG,High
+1040399,Update and configure the .NET Framework to support TLS,APPNET0075,SV-225238r1069480_rule,MS_Dot_Net_Framework,High
+1042242,Turn off Encryption Support must be enabled,DTBI014-IE11,SV-250540r1117186_rule,IE_11_STIG,High
+1042243,The Internet Explorer warning about certificate address mismatch must be enforced,DTBI015-IE11,SV-223015r961863_rule,IE_11_STIG,High
+1042245,The Download signed ActiveX controls property must be disallowed (Internet zone),DTBI022-IE11,SV-223017r961089_rule,IE_11_STIG,High
+1042246,The Download unsigned ActiveX controls property must be disallowed (Internet zone),DTBI023-IE11,SV-223018r961089_rule,IE_11_STIG,High
+1042247,The Initialize and script ActiveX controls not marked as safe property must be disallowed (Internet zone),DTBI024-IE11,SV-223019r961092_rule,IE_11_STIG,High
+1042248,The Java permissions must be disallowed (Internet zone),DTBI031-IE11,SV-223020r960963_rule,IE_11_STIG,High
+1042249,Accessing data sources across domains must be disallowed (Internet zone),DTBI032-IE11,SV-223021r1117169_rule,IE_11_STIG,High
+1042250,Functionality to drag and drop or copy and paste files must be disallowed (Internet zone),DTBI036-IE11,SV-223022r960963_rule,IE_11_STIG,High
+1042251,Launching programs and files in IFRAME must be disallowed (Internet zone),DTBI038-IE11,SV-223023r960963_rule,IE_11_STIG,High
+1042252,Navigating windows and frames across different domains must be disallowed (Internet zone),DTBI039-IE11,SV-223024r1117169_rule,IE_11_STIG,High
+1042253,Userdata persistence must be disallowed (Internet zone),DTBI042-IE11,SV-223025r961128_rule,IE_11_STIG,High
+1042254,Clipboard operations via script must be disallowed (Internet zone),DTBI044-IE11,SV-223026r960963_rule,IE_11_STIG,High
+1042255,Logon options must be configured to prompt (Internet zone),DTBI046-IE11,SV-223027r1043178_rule,IE_11_STIG,High
+1042256,Java permissions must be configured with High Safety (Intranet zone),DTBI061-IE11,SV-223028r960963_rule,IE_11_STIG,High
+1042257,Java permissions must be configured with High Safety (Trusted Sites zone),DTBI091-IE11,SV-223030r960963_rule,IE_11_STIG,High
+1042258,Dragging of content from different domains within a window must be disallowed (Internet zone),DTBI1000-IE11,SV-223032r1117169_rule,IE_11_STIG,High
+1042259,Dragging of content from different domains across windows must be disallowed (Restricted Sites zone),DTBI1005-IE11,SV-223033r1117169_rule,IE_11_STIG,High
+1042260,Internet Explorer Processes Restrict ActiveX Install must be enforced (Explorer),DTBI1010-IE11,SV-223034r960921_rule,IE_11_STIG,High
+1042261,Internet Explorer Processes Restrict ActiveX Install must be enforced (iexplore),DTBI1020-IE11,SV-223035r960921_rule,IE_11_STIG,High
+1042262,Dragging of content from different domains within a window must be disallowed (Restricted Sites zone),DTBI1025-IE11,SV-223036r1117169_rule,IE_11_STIG,High
+1042263,The Download signed ActiveX controls property must be disallowed (Restricted Sites zone),DTBI112-IE11,SV-223051r961089_rule,IE_11_STIG,High
+1042264,The Download unsigned ActiveX controls property must be disallowed (Restricted Sites zone),DTBI113-IE11,SV-223054r961089_rule,IE_11_STIG,High
+1042265,The Initialize and script ActiveX controls not marked as safe property must be disallowed (Restricted Sites zone),DTBI114-IE11,SV-223057r961092_rule,IE_11_STIG,High
+1042266,ActiveX controls and plug-ins must be disallowed (Restricted Sites zone),DTBI115-IE11,SV-223058r961863_rule,IE_11_STIG,High
+1042267,ActiveX controls marked safe for scripting must be disallowed (Restricted Sites zone),DTBI116-IE11,SV-223059r961092_rule,IE_11_STIG,High
+1042269,Java permissions must be disallowed (Restricted Sites zone),DTBI121-IE11,SV-223061r960963_rule,IE_11_STIG,High
+1042270,Accessing data sources across domains must be disallowed (Restricted Sites zone),DTBI122-IE11,SV-223062r1117169_rule,IE_11_STIG,High
+1042271,The Allow META REFRESH property must be disallowed (Restricted Sites zone),DTBI123-IE11,SV-223063r961863_rule,IE_11_STIG,High
+1042272,Functionality to drag and drop or copy and paste files must be disallowed (Restricted Sites zone),DTBI126-IE11,SV-223064r960963_rule,IE_11_STIG,High
+1042273,Launching programs and files in IFRAME must be disallowed (Restricted Sites zone),DTBI128-IE11,SV-223065r960963_rule,IE_11_STIG,High
+1042274,Navigating windows and frames across different domains must be disallowed (Restricted Sites zone),DTBI129-IE11,SV-223066r1117169_rule,IE_11_STIG,High
+1042275,Userdata persistence must be disallowed (Restricted Sites zone),DTBI132-IE11,SV-223067r961128_rule,IE_11_STIG,High
+1042276,Active scripting must be disallowed (Restricted Sites Zone),DTBI133-IE11,SV-223068r960963_rule,IE_11_STIG,High
+1042277,Clipboard operations via script must be disallowed (Restricted Sites zone),DTBI134-IE11,SV-223069r960963_rule,IE_11_STIG,High
+1042278,Logon options must be configured and enforced (Restricted Sites zone),DTBI136-IE11,SV-223070r1043178_rule,IE_11_STIG,High
+1042279,Configuring History setting must be set to 40 days,DTBI300-IE11,SV-223071r960879_rule,IE_11_STIG,High
+1042280,Internet Explorer must be set to disallow users to add/delete sites,DTBI318-IE11,SV-223072r960963_rule,IE_11_STIG,High
+1042281,Internet Explorer must be configured to disallow users to change policies,DTBI319-IE11,SV-223073r961863_rule,IE_11_STIG,High
+1042282,Internet Explorer must be configured to use machine settings,DTBI320-IE11,SV-223074r961863_rule,IE_11_STIG,High
+1042283,Security checking features must be enforced,DTBI325-IE11,SV-223075r961863_rule,IE_11_STIG,High
+1042284,Software must be disallowed to run or install with invalid signatures,DTBI350-IE11,SV-223076r961092_rule,IE_11_STIG,High
+1042285,Checking for server certificate revocation must be enforced,DTBI365-IE11,SV-223078r961038_rule,IE_11_STIG,High
+1042286,Checking for signatures on downloaded programs must be enforced,DTBI370-IE11,SV-223079r960954_rule,IE_11_STIG,High
+1042287,All network paths (UNCs) for Intranet sites must be disallowed,DTBI375-IE11,SV-223080r961863_rule,IE_11_STIG,High
+1042288,Script-initiated windows without size or position constraints must be disallowed (Internet zone),DTBI385-IE11,SV-223081r960963_rule,IE_11_STIG,High
+1042289,Script-initiated windows without size or position constraints must be disallowed (Restricted Sites zone),DTBI390-IE11,SV-223082r960963_rule,IE_11_STIG,High
+1042290,Scriptlets must be disallowed (Internet zone),DTBI395-IE11,SV-223083r960963_rule,IE_11_STIG,High
+1042291,Automatic prompting for file downloads must be disallowed (Internet zone),DTBI415-IE11,SV-223084r960963_rule,IE_11_STIG,High
+1042292,Java permissions must be disallowed (Local Machine zone),DTBI425-IE11,SV-223085r960963_rule,IE_11_STIG,High
+1042293,Java permissions must be disallowed (Locked Down Local Machine zone),DTBI430-IE11,SV-223087r960963_rule,IE_11_STIG,High
+1042294,Java permissions must be disallowed (Locked Down Intranet zone),DTBI435-IE11,SV-223088r960963_rule,IE_11_STIG,High
+1042295,Java permissions must be disallowed (Locked Down Trusted Sites zone),DTBI440-IE11,SV-223089r960963_rule,IE_11_STIG,High
+1042296,Java permissions must be disallowed (Locked Down Restricted Sites zone),DTBI450-IE11,SV-223090r960963_rule,IE_11_STIG,High
+1042297,XAML files must be disallowed (Internet zone),DTBI455-IE11,SV-223091r961863_rule,IE_11_STIG,High
+1042298,XAML files must be disallowed (Restricted Sites zone),DTBI460-IE11,SV-223092r961863_rule,IE_11_STIG,High
+1042299,Protected Mode must be enforced (Internet zone),DTBI485-IE11,SV-223093r961131_rule,IE_11_STIG,High
+1042300,Protected Mode must be enforced (Restricted Sites zone),DTBI490-IE11,SV-223094r961131_rule,IE_11_STIG,High
+1042301,Pop-up Blocker must be enforced (Internet zone),DTBI495-IE11,SV-223095r960963_rule,IE_11_STIG,High
+1042302,Pop-up Blocker must be enforced (Restricted Sites zone),DTBI500-IE11,SV-223096r960963_rule,IE_11_STIG,High
+1042303,Websites in less privileged web content zones must be prevented from navigating into the Internet zone,DTBI515-IE11,SV-223097r1117169_rule,IE_11_STIG,High
+1042304,Websites in less privileged web content zones must be prevented from navigating into the Restricted Sites zone,DTBI520-IE11,SV-223098r1117169_rule,IE_11_STIG,High
+1042305,Allow binary and script behaviors must be disallowed (Restricted Sites zone),DTBI575-IE11,SV-223099r960963_rule,IE_11_STIG,High
+1042306,Automatic prompting for file downloads must be disallowed (Restricted Sites zone),DTBI580-IE11,SV-223100r960963_rule,IE_11_STIG,High
+1042307,Internet Explorer Processes for MIME handling must be enforced. (Reserved),DTBI590-IE11,SV-223101r961083_rule,IE_11_STIG,High
+1042308,Internet Explorer Processes for MIME handling must be enforced (Explorer),DTBI592-IE11,SV-223102r961083_rule,IE_11_STIG,High
+1042309,Internet Explorer Processes for MIME handling must be enforced (iexplore),DTBI594-IE11,SV-223103r961083_rule,IE_11_STIG,High
+1042310,Internet Explorer Processes for MIME sniffing must be enforced (Reserved),DTBI595-IE11,SV-223104r961083_rule,IE_11_STIG,High
+1042311,Internet Explorer Processes for MIME sniffing must be enforced (Explorer),DTBI596-IE11,SV-223105r961083_rule,IE_11_STIG,High
+1042312,Internet Explorer Processes for MIME sniffing must be enforced (iexplore),DTBI597-IE11,SV-223106r961083_rule,IE_11_STIG,High
+1042313,Internet Explorer Processes for MK protocol must be enforced (Reserved),DTBI599-IE11,SV-223107r960963_rule,IE_11_STIG,High
+1042314,Internet Explorer Processes for MK protocol must be enforced (Explorer),DTBI600-IE11,SV-223108r960963_rule,IE_11_STIG,High
+1042315,Internet Explorer Processes for MK protocol must be enforced (iexplore),DTBI605-IE11,SV-223109r960963_rule,IE_11_STIG,High
+1042316,Internet Explorer Processes for Zone Elevation must be enforced (Reserved),DTBI610-IE11,SV-223110r961131_rule,IE_11_STIG,High
+1042317,Internet Explorer Processes for Zone Elevation must be enforced (Explorer),DTBI612-IE11,SV-223111r961131_rule,IE_11_STIG,High
+1042318,Internet Explorer Processes for Zone Elevation must be enforced (iexplore),DTBI614-IE11,SV-223112r961131_rule,IE_11_STIG,High
+1042319,Internet Explorer Processes for Restrict File Download must be enforced (Reserved),DTBI630-IE11,SV-223113r960963_rule,IE_11_STIG,High
+1042320,Internet Explorer Processes for Restrict File Download must be enforced (Explorer),DTBI635-IE11,SV-223114r960963_rule,IE_11_STIG,High
+1042321,Internet Explorer Processes for Restrict File Download must be enforced (iexplore),DTBI640-IE11,SV-223115r960963_rule,IE_11_STIG,High
+1042322,Internet Explorer Processes for restricting pop-up windows must be enforced (Reserved),DTBI645-IE11,SV-223116r960963_rule,IE_11_STIG,High
+1042323,Internet Explorer Processes for restricting pop-up windows must be enforced (Explorer),DTBI647-IE11,SV-223117r960963_rule,IE_11_STIG,High
+1042324,Internet Explorer Processes for restricting pop-up windows must be enforced (iexplore),DTBI649-IE11,SV-223118r960963_rule,IE_11_STIG,High
+1042325,.NET Framework-reliant components not signed with Authenticode must be disallowed to run (Restricted Sites Zone),DTBI650-IE11,SV-223119r961863_rule,IE_11_STIG,High
+1042326,.NET Framework-reliant components signed with Authenticode must be disallowed to run (Restricted Sites Zone),DTBI655-IE11,SV-223120r961863_rule,IE_11_STIG,High
+1042327,Scripting of Java applets must be disallowed (Restricted Sites zone),DTBI670-IE11,SV-223121r960963_rule,IE_11_STIG,High
+1042329,Crash Detection management must be enforced,DTBI715-IE11,SV-223123r960963_rule,IE_11_STIG,High
+1042331,Managing SmartScreen Filter use must be enforced,DTBI740-IE11,SV-223125r961083_rule,IE_11_STIG,High
+1042332,Browser must retain history on exit,DTBI760-IE11,SV-223126r960879_rule,IE_11_STIG,High
+1042333,Deleting websites that the user has visited must be disallowed,DTBI770-IE11,SV-223127r960879_rule,IE_11_STIG,High
+1042334,InPrivate Browsing must be disallowed,DTBI780-IE11,SV-223128r960864_rule,IE_11_STIG,High
+1042335,Scripting of Internet Explorer WebBrowser control property must be disallowed (Internet zone),DTBI800-IE11,SV-223129r960963_rule,IE_11_STIG,High
+1042336,"When uploading files to a server, the local directory path must be excluded (Internet zone)",DTBI810-IE11,SV-223130r960963_rule,IE_11_STIG,High
+1042337,Internet Explorer Processes for Notification Bars must be enforced (Reserved),DTBI815-IE11,SV-223131r960963_rule,IE_11_STIG,High
+1042338,Security Warning for unsafe files must be set to prompt (Internet zone),DTBI820-IE11,SV-223132r961863_rule,IE_11_STIG,High
+1042339,Internet Explorer Processes for Notification Bars must be enforced (Explorer),DTBI825-IE11,SV-223133r960963_rule,IE_11_STIG,High
+1042340,ActiveX controls without prompt property must be used in approved domains only (Internet zone),DTBI830-IE11,SV-223134r961092_rule,IE_11_STIG,High
+1042341,Internet Explorer Processes for Notification Bars must be enforced (iexplore),DTBI835-IE11,SV-223135r960963_rule,IE_11_STIG,High
+1042342,Cross-Site Scripting Filter must be enforced (Internet zone),DTBI840-IE11,SV-223136r960963_rule,IE_11_STIG,High
+1042343,Scripting of Internet Explorer WebBrowser Control must be disallowed (Restricted Sites zone),DTBI850-IE11,SV-223137r960963_rule,IE_11_STIG,High
+1042344,"When uploading files to a server, the local directory path must be excluded (Restricted Sites zone)",DTBI860-IE11,SV-223138r960963_rule,IE_11_STIG,High
+1042345,Security Warning for unsafe files must be disallowed (Restricted Sites zone),DTBI870-IE11,SV-223139r961863_rule,IE_11_STIG,High
+1042346,ActiveX controls without prompt property must be used in approved domains only (Restricted Sites zone),DTBI880-IE11,SV-223140r961092_rule,IE_11_STIG,High
+1042347,Cross-Site Scripting Filter property must be enforced (Restricted Sites zone),DTBI890-IE11,SV-223141r960963_rule,IE_11_STIG,High
+1042348,Internet Explorer Processes Restrict ActiveX Install must be enforced (Reserved),DTBI900-IE11,SV-223142r960921_rule,IE_11_STIG,High
+1042349,Status bar updates via script must be disallowed (Internet zone),DTBI910-IE11,SV-223143r960963_rule,IE_11_STIG,High
+1042350,.NET Framework-reliant components not signed with Authenticode must be disallowed to run (Internet zone),DTBI920-IE11,SV-223144r961863_rule,IE_11_STIG,High
+1042351,.NET Framework-reliant components signed with Authenticode must be disallowed to run (Internet zone),DTBI930-IE11,SV-223145r961863_rule,IE_11_STIG,High
+1042352,Scriptlets must be disallowed (Restricted Sites zone),DTBI940-IE11,SV-223146r960963_rule,IE_11_STIG,High
+1042353,Status bar updates via script must be disallowed (Restricted Sites zone),DTBI950-IE11,SV-223147r960963_rule,IE_11_STIG,High
+1042354,"When Enhanced Protected Mode is enabled, ActiveX controls must be disallowed to run in Protected Mode",DTBI985-IE11,SV-223148r961863_rule,IE_11_STIG,High
+1042355,Dragging of content from different domains across windows must be disallowed (Internet zone),DTBI990-IE11,SV-223149r1117169_rule,IE_11_STIG,High
+1042357,"The 64-bit tab processes, when running in Enhanced Protected Mode on 64-bit versions of Windows, must be turned on",DTBI356-IE11,SV-223077r961131_rule,IE_11_STIG,High
+1042358,Anti-Malware programs against ActiveX controls must be run for the Internet zone,DTBI1046-IE11,SV-223037r961086_rule,IE_11_STIG,High
+1042359,Anti-Malware programs against ActiveX controls must be run for the Intranet zone,DTBI062-IE11,SV-223029r961086_rule,IE_11_STIG,High
+1042360,Anti-Malware programs against ActiveX controls must be run for the Local Machine zone,DTBI426-IE11,SV-223086r961086_rule,IE_11_STIG,High
+1042361,Anti-Malware programs against ActiveX controls must be run for the Restricted Sites zone,DTBI1051-IE11,SV-223038r961086_rule,IE_11_STIG,High
+1042362,Anti-Malware programs against ActiveX controls must be run for the Trusted Sites zone,DTBI092-IE11,SV-223031r961086_rule,IE_11_STIG,High
+1042363,Prevent bypassing SmartScreen Filter warnings must be enabled,DTBI1060-IE11,SV-223039r961194_rule,IE_11_STIG,High
+1042364,Prevent bypassing SmartScreen Filter warnings about files that are not commonly downloaded from the internet must be enabled,DTBI1065-IE11,SV-223040r961089_rule,IE_11_STIG,High
+1042365,Prevent per-user installation of ActiveX controls must be enabled,DTBI1070-IE11,SV-223041r961092_rule,IE_11_STIG,High
+1042366,Prevent ignoring certificate errors option must be enabled,DTBI1075-IE11,SV-223042r961596_rule,IE_11_STIG,High
+1042367,Turn on SmartScreen Filter scan option for the Internet Zone must be enabled,DTBI1080-IE11,SV-223043r961194_rule,IE_11_STIG,High
+1042368,Turn on SmartScreen Filter scan option for the Restricted Sites Zone must be enabled,DTBI1085-IE11,SV-223044r961194_rule,IE_11_STIG,High
+1042369,The Initialize and script ActiveX controls not marked as safe must be disallowed (Intranet Zone),DTBI1090-IE11,SV-223045r961092_rule,IE_11_STIG,High
+1042370,The Initialize and script ActiveX controls not marked as safe must be disallowed (Trusted Sites Zone),DTBI1095-IE11,SV-223046r961092_rule,IE_11_STIG,High
+1042371,Allow Fallback to SSL 3.0 (Internet Explorer) must be disabled,DTBI1100-IE11,SV-250541r1117186_rule,IE_11_STIG,High
+1042372,Run once selection for running outdated ActiveX controls must be disabled,DTBI1105-IE11,SV-223048r960963_rule,IE_11_STIG,High
+1042373,Enabling outdated ActiveX controls for Internet Explorer must be blocked,DTBI1110-IE11,SV-223049r960963_rule,IE_11_STIG,High
+1042374,Use of the Tabular Data Control (TDC) ActiveX control must be disabled for the Internet Zone,DTBI1115-IE11,SV-223050r960963_rule,IE_11_STIG,High
+1042375,Use of the Tabular Data Control (TDC) ActiveX control must be disabled for the Restricted Sites Zone,DTBI1120-IE11,SV-223052r960963_rule,IE_11_STIG,High
+1042376,VBScript must not be allowed to run in Internet Explorer (Internet zone) - Internet zone,DTBI1125-IE11,SV-223053r961089_rule,IE_11_STIG,High
+1042377,VBScript must not be allowed to run in Internet Explorer (Restricted Sites zone) - Restricted Sites zone,DTBI1130-IE11,SV-223055r961089_rule,IE_11_STIG,High
+1042378,Internet Explorer Development Tools Must Be Disabled,DTBI1135-IE11,SV-223056r961167_rule,IE_11_STIG,High
+1040204,Users must be prompted for a password on resume from sleep (on battery),WN11-CC-000145,SV-253380r1051049_rule,Microsoft_Windows_11_STIG,High
+1040205,The user must be prompted for a password on resume from sleep (plugged in),WN11-CC-000150,SV-253381r1051050_rule,Microsoft_Windows_11_STIG,High
+1037427,InPrivate mode must be disabled,EDGE-00-000005,SV-235723r960864_rule,MS_Edge_STIG,High
+1037428,Background processing must be disabled,EDGE-00-000006,SV-235724r960963_rule,MS_Edge_STIG,High
+1037429,The ability of sites to show pop-ups must be disabled,EDGE-00-000008,SV-235725r960963_rule,MS_Edge_STIG,High
+1037251,The display of slide shows on the lock screen must be disabled,WN11-CC-000010,SV-253352r958478_rule,Microsoft_Windows_11_STIG,High
+1040387,Remoting Services HTTP channels must utilize authentication and encryption,APPNET0060,SV-225228r1043178_rule,MS_Dot_Net_Framework,High
+1040393,Event tracing for Windows (ETW) for Common Language Runtime events must be enabled,APPNET0067,SV-225235r960891_rule,MS_Dot_Net_Framework,High
+1040394,Remoting Services TCP channels must utilize authentication and encryption,APPNET0071,SV-225237r1043178_rule,MS_Dot_Net_Framework,High
