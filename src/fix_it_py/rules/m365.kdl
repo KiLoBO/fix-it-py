@@ -6,11 +6,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\access\security"#
+                value_name "blockcontentexecutionfrominternet"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -30,11 +30,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\access\security"#
+                value_name "NoTBPromptUnsignedAddin"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -54,11 +54,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"NoTBPromptUnsignedAddin"#
+                value_name "vbawarnings"
+                value 3
+                value_type "DWord"
             }
         }
 
@@ -78,11 +78,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\common\security"#
+                value_name "macroruntimescanscope"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -102,11 +102,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\common\security"#
+                value_name "DRMEncryptProperty"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -126,11 +126,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\common\portal"#
+                value_name "linkpublishingdisabled"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -150,11 +150,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\common\toolbars"#
+                value_name "noextensibilitycustomizationfromdocument"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -174,11 +174,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\Common\Security"#
+                value_name "UFIControls"
+                value 6
+                value_type "DWord"
             }
         }
 
@@ -198,11 +198,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\Common\Security"#
+                value_name "AutomationSecurity"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -222,11 +222,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\common\trustcenter"#
+                value_name "trustbar"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -246,11 +246,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\common\security"#
+                value_name "defaultencryption12"
+                value "Microsoft Enhanced RSA and AES Cryptographic Provider,AES 256,256"
+                value_type "String"
             }
         }
 
@@ -270,11 +270,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\common\security"#
+                value_name "OpenXMLEncryption"
+                value "Microsoft Enhanced RSA and AES Cryptographic Provider,AES 256,256"
+                value_type "String"
             }
         }
 
@@ -294,11 +294,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\common\security\trusted locations"#
+                value_name "allow user locations"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -318,11 +318,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\common\smart tag"#
+                value_name "neverloadmanifests"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -342,11 +342,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\Microsoft\office\common\clienttelemetry"#
+                value_name "SendTelemetry"
+                value 3
+                value_type "DWord"
             }
         }
 
@@ -366,11 +366,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\security\external content"#
+                value_name "disableddeserverlaunch"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -390,11 +390,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\security\external content"#
+                value_name "disableddeserverlookup"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -414,11 +414,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\excel\security\fileblock"#
+                value_name "DBaseFiles"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -438,11 +438,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\excel\security\fileblock"#
+                value_name "DifandSylkFiles"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -462,11 +462,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\excel\security\fileblock"#
+                value_name "XL2Macros"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -486,11 +486,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\excel\security\fileblock"#
+                value_name "XL2Worksheets"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -510,11 +510,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\excel\security\fileblock"#
+                value_name "XL3Macros"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -534,11 +534,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\excel\security\fileblock"#
+                value_name "XL3Worksheets"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -558,11 +558,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\excel\security\fileblock"#
+                value_name "XL4Macros"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -582,11 +582,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\excel\security\fileblock"#
+                value_name "XL4Workbooks"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -606,11 +606,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\excel\security\fileblock"#
+                value_name "XL4Worksheets"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -630,11 +630,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\security\fileblock"#
+                value_name "xl95workbooks"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -654,11 +654,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\office\16.0\excel\security\fileblock"#
+                value_name "XL9597WorkbooksandTemplates"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -678,11 +678,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\excel\security\fileblock"#
+                value_name "OpenInProtectedView"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -702,11 +702,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\security\fileblock"#
+                value_name "htmlandxmlssfiles"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -726,11 +726,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\options"#
+                value_name "extractdatadisableui"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -750,11 +750,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\options\binaryoptions"#
+                value_name "fupdateext_78_1"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -774,11 +774,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\internet"#
+                value_name "donotloadpictures"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -798,11 +798,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\options"#
+                value_name "disableautorepublish"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -822,11 +822,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\options"#
+                value_name "disableautorepublishwarning"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -846,11 +846,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\security"#
+                value_name "extensionhardening"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -870,11 +870,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\security\filevalidation"#
+                value_name "enableonload"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -894,11 +894,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\security"#
+                value_name "blockcontentexecutionfrominternet"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -918,11 +918,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\security"#
+                value_name "notbpromptunsignedaddin"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -942,11 +942,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\excel\security\external content"#
+                value_name "enableblockunsecurequeryfiles"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -966,11 +966,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\security\protectedview"#
+                value_name "enabledatabasefileprotectedview"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -990,11 +990,19 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value 
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\Excel\security\filevalidation"#
+                value_name "openinprotectedview"
+                value 1
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\Excel\security\filevalidation"#
+                value_name "DisableEditFromPV"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -1017,7 +1025,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1041,7 +1049,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1065,7 +1073,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1089,7 +1097,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1113,7 +1121,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1137,7 +1145,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1161,7 +1169,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1185,7 +1193,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1209,7 +1217,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1233,7 +1241,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1257,7 +1265,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1281,7 +1289,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1305,7 +1313,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1329,7 +1337,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1353,7 +1361,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1377,7 +1385,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1401,7 +1409,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1425,7 +1433,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1449,7 +1457,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1473,7 +1481,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1497,7 +1505,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1521,7 +1529,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1545,7 +1553,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1569,7 +1577,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1593,7 +1601,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1617,7 +1625,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1641,7 +1649,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1665,7 +1673,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1689,7 +1697,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1713,7 +1721,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1737,7 +1745,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1761,7 +1769,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1785,7 +1793,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1809,7 +1817,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1833,7 +1841,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1857,7 +1865,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1881,7 +1889,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1905,7 +1913,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1929,7 +1937,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1953,7 +1961,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -1977,7 +1985,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2001,7 +2009,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2025,7 +2033,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2049,7 +2057,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2073,7 +2081,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2097,7 +2105,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2121,7 +2129,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2145,7 +2153,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2169,7 +2177,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2193,7 +2201,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2217,7 +2225,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2241,7 +2249,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2265,7 +2273,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2289,7 +2297,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2313,7 +2321,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2337,7 +2345,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2361,7 +2369,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2385,7 +2393,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2409,7 +2417,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2433,7 +2441,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2457,7 +2465,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2481,7 +2489,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2505,7 +2513,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2529,7 +2537,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2553,7 +2561,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
@@ -2577,7 +2585,7 @@ rules {
                 hive ""
                 path #""#
                 value_name ""
-                value 
+                value
                 value_type ""
             }
         }
