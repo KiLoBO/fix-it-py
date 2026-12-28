@@ -1022,11 +1022,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\excel\security\protectedview"#
+                value_name "DisableAttachmentsInPV"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1046,11 +1046,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "authenticationservice"
+                value 16
+                value_type "DWord"
             }
         }
 
@@ -1070,11 +1070,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\rpc"#
+                value_name "enablerpcencryption"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -1094,11 +1094,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "publicfolderscript"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1118,11 +1118,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "sharedfolderscript"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1142,11 +1142,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\options\general"#
+                value_name "msgformat"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1166,11 +1166,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "allowactivexoneoffforms"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1190,11 +1190,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook"#
+                value_name "disallowattachmentcustomization"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -1214,11 +1214,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\options\mail"#
+                value_name "Internet"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1238,11 +1238,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "publishtogaldisabled"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -1262,11 +1262,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "minenckey"
+                value 168
+                value_type "DWord"
             }
         }
 
@@ -1286,11 +1286,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "warnaboutinvalid"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -1310,11 +1310,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "usecrlchasing"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -1334,11 +1334,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "adminsecuritymode"
+                value 3
+                value_type "DWord"
             }
         }
 
@@ -1358,11 +1358,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "allowuserstolowerattachments"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1382,11 +1382,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\outlook\security"#
+                value_name "ShowLevel1Attach"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1406,11 +1406,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\outlook\security"#
+                value_name "EnableOneOffFormScripts"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1430,11 +1430,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "promptoomcustomaction"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1454,11 +1454,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "promptoomaddressbookaccess"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1478,11 +1478,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\outlook\security"#
+                value_name "PromptOOMFormulaAccess"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1502,11 +1502,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "promptoomsaveas"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1526,11 +1526,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "promptoomaddressinformationaccess"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1550,11 +1550,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "promptoommeetingtaskrequestresponse"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1574,11 +1574,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "promptoomsend"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1598,11 +1598,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\outlook\options\mail"#
+                value_name "JunkMailEnableLinks"
+                value 0
+                value_type "DWord"
             }
         }
 
