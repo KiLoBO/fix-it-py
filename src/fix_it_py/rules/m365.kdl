@@ -1622,11 +1622,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\outlook\security"#
+                value_name "level"
+                value 3
+                value_type "DWord"
             }
         }
 
@@ -1646,11 +1646,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\ms project\security\trusted locations"#
+                value_name "allownetworklocations"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1670,11 +1670,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\Microsoft\office\16.0\ms project\security"#
+                value_name "notbpromptunsignedaddin"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -1694,11 +1694,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\ms project\security"#
+                value_name "vbawarnings"
+                value 3
+                value_type "DWord"
             }
         }
 
@@ -1718,11 +1718,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\powerpoint\security"#
+                value_name "vbawarnings"
+                value 3
+                value_type "DWord"
             }
         }
 
@@ -1742,11 +1742,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\powerpoint\security\fileblock"#
+                value_name "binaryfiles"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -1766,11 +1766,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\PowerPoint\security\fileblock"#
+                value_name "OpenInProtectedView"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1790,11 +1790,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\PowerPoint\security\filevalidation"#
+                value_name "EnableOnLoad"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -1814,11 +1814,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\powerpoint\security"#
+                value_name "blockcontentexecutionfrominternet"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -1838,11 +1838,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\Microsoft\office\16.0\powerpoint\security"#
+                value_name "notbpromptunsignedaddin"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -1862,11 +1862,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\PowerPoint\security\protectedview"#
+                value_name "DisableInternetFilesInPV"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1886,11 +1886,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\PowerPoint\security\protectedview"#
+                value_name "DisableAttachmentsInPV"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1910,11 +1910,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\PowerPoint\security\protectedview"#
+                value_name "DisableUnsafeLocationsInPV"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1934,11 +1934,19 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\PowerPoint\security\filevalidation"#
+                value_name "openinprotectedview"
+                value 1
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\PowerPoint\security\filevalidation"#
+                value_name "DisableEditFromPV"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -1958,11 +1966,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\PowerPoint\security\trusted locations"#
+                value_name "AllowNetworkLocations"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -1982,11 +1990,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\common\security"#
+                value_name "automationsecuritypublisher"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -2006,11 +2014,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\publisher\security"#
+                value_name "notbpromptunsignedaddin"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -2030,11 +2038,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\publisher\security"#
+                value_name "vbawarnings"
+                value 3
+                value_type "DWord"
             }
         }
 
@@ -2054,11 +2062,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\visio\security"#
+                value_name "vbawarnings"
+                value 3
+                value_type "DWord"
             }
         }
 
@@ -2078,11 +2086,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\visio\security\trusted locations"#
+                value_name "allownetworklocations"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -2102,11 +2110,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\visio\security"#
+                value_name "notbpromptunsignedaddin"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -2126,11 +2134,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\visio\security\fileblock"#
+                value_name "visio2000files"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -2150,11 +2158,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\visio\security\fileblock"#
+                value_name "visio2003files"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -2174,11 +2182,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\visio\security\fileblock"#
+                value_name "visio50andearlierfiles"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -2198,11 +2206,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\visio\security"#
+                value_name "blockcontentexecutionfrominternet"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -2222,11 +2230,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\word\security"#
+                value_name "notbpromptunsignedaddin"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -2246,11 +2254,19 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\Word\security\filevalidation"#
+                value_name "openinprotectedview"
+                value 1
+                value_type "DWord"
+            }
+
+            registry {
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\Word\security\filevalidation"#
+                value_name "DisableEditFromPV"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -2270,11 +2286,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\word\security\protectedview"#
+                value_name "disableattachmentsinpv"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -2294,11 +2310,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\word\security\fileblock"#
+                value_name "OpenInProtectedView"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -2318,11 +2334,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\word\security\fileblock"#
+                value_name "Word2Files"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -2342,11 +2358,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\word\security\fileblock"#
+                value_name "Word2000Files"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -2366,11 +2382,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\word\security\fileblock"#
+                value_name "word2003files"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -2390,11 +2406,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\word\security\fileblock"#
+                value_name "word2007files"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -2414,11 +2430,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\word\security\fileblock"#
+                value_name "word60files"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -2438,11 +2454,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\word\security\fileblock"#
+                value_name "word95files"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -2462,11 +2478,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\word\security\fileblock"#
+                value_name "word97files"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -2486,11 +2502,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\word\security\fileblock"#
+                value_name "wordxpfiles"
+                value 2
+                value_type "DWord"
             }
         }
 
@@ -2510,11 +2526,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"Software\Policies\Microsoft\Office\16.0\word\security"#
+                value_name "blockcontentexecutionfrominternet"
+                value 1
+                value_type "DWord"
             }
         }
 
@@ -2534,11 +2550,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\word\security\trusted locations"#
+                value_name "allownetworklocations"
+                value 0
+                value_type "DWord"
             }
         }
 
@@ -2558,11 +2574,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\Microsoft\office\16.0\word\security"#
+                value_name "vbawarnings"
+                value 3
+                value_type "DWord"
             }
         }
 
@@ -2582,11 +2598,11 @@ rules {
         fix {
             risk "low"
             registry {
-                hive ""
-                path #""#
-                value_name ""
-                value
-                value_type ""
+                hive "HKCU"
+                path #"software\policies\microsoft\office\16.0\word\security\filevalidation"#
+                value_name "enableonload"
+                value 1
+                value_type "DWord"
             }
         }
 
