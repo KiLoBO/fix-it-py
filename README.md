@@ -81,8 +81,8 @@ uv run fix-it-cli scaffold "C:\AdminTools\acas_export.csv" --stig-name Microsoft
 - [x] Add module to parse acas export and create template KDL rules. User fills fixes.
 
 # Rule writing status (by STIG)
-- [ ] IE 11
-- [ ] Office 365
+- [x] IE 11
+- [x] Office 365
 - [x] Microsoft Windows 11
 - [x] Adobe Acrobat
 - [x] Microsoft OneDrive
