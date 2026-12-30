@@ -360,7 +360,7 @@ try {
                 $session = New-PSSession -ComputerName $computer -SessionOption $so -ErrorAction Stop
                 $hostResults = Invoke-Command -Session $session `
                     -ScriptBlock $scriptBlock `
-                    -ArgumentList @(, $commandsForHost, $computer) `
+                    -ArgumentList @([object[]]$commandsForHost, [string]$computer) `
                     -ErrorAction Stop
             }
 

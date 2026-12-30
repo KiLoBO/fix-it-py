@@ -6,11 +6,11 @@ rules {
         fix {
             risk "low"
             command {
-                cmd #"Disable-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2Root"#
+                cmd #"Disable-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2Root -NoRestart"#
             }
             
             command {
-                cmd #"Disable-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2"#
+                cmd #"Disable-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2 -NoRestart"#
             }
         }
 
@@ -30,7 +30,7 @@ rules {
         fix {
             risk "low"
             command {
-                cmd #"netsh interface portproxy delete"#
+                cmd #"netsh interface portproxy reset"#
             }
         }
 

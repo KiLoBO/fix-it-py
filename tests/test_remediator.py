@@ -433,3 +433,139 @@ def test_run_cmd_single_param_unreachable_host_json() -> None:
     assert validated.summary.unreachable == 1
     assert validated.results[0].rule_id == "WN11-PK-000015"
     assert validated.results[0].status == "unreachable"
+
+
+@pytest.mark.parametrize(
+    ("script_getter", "response_cls"),
+    [
+        (lambda: get_ps_script_path("HKLM"), RegistryScriptResponse),
+        (lambda: get_ps_script_path("HKCU"), RegistryScriptResponse),
+        (get_cmd_script_path, CommandScriptResponse),
+    ],
+)
+def test_remote_branch_invoke_command_multi_item_argumentlist_binding(
+    script_getter,
+    response_cls,
+) -> None:
+    """Ensure remote Invoke-Command -ArgumentList passes multi-item arrays cleanly."""
+    script_path = script_getter()
+    is_cmd = response_cls is CommandScriptResponse
+
+    if is_cmd:
+        batch_payload = json.dumps(
+            {
+                "targets": [
+                    {
+                        "computers": ["REMOTE-MOCK-PC"],
+                        "commands": [
+                            {
+                                "rule_id": "WN11-00-000155",
+                                "step_index": 1,
+                                "cmd": "Write-Output 's1'",
+                            },
+                            {
+                                "rule_id": "WN11-00-000155",
+                                "step_index": 2,
+                                "cmd": "Write-Output 's2'",
+                            },
+                        ],
+                    }
+                ]
+            }
+        )
+    else:
+        batch_payload = json.dumps(
+            {
+                "targets": [
+                    {
+                        "computers": ["REMOTE-MOCK-PC"],
+                        "settings": [
+                            {
+                                "rule_id": "EDGE-00-000001",
+                                "sub_path": r"Software\FixItPyMock\A",
+                                "value_name": "ProxySettings",
+                                "value": "{}",
+                                "property_type": "String",
+                            },
+                            {
+                                "rule_id": "WN11-CC-000260",
+                                "sub_path": r"Software\FixItPyMock\B",
+                                "value_name": "MinimumPINLength",
+                                "value": 6,
+                                "property_type": "DWord",
+                            },
+                        ],
+                    }
+                ]
+            }
+        )
+
+    ps_harness = rf"""
+function Test-Connection {{ return $true }}
+function New-PSSession {{ return [PSCustomObject]@{{ Mock = $true }} }}
+function Remove-PSSession {{ }}
+function Invoke-Command {{
+    param($Session, [scriptblock]$ScriptBlock, [object[]]$ArgumentList, $ErrorAction)
+    # Use a mocked $ScriptBlock verifier on Registry so we don't mutate real HKLM/HKU,
+    # while still exercising the exact Invoke-Command -ArgumentList binding!
+    $boundProbe = {{
+        param([object[]]$Items, [string]$Comp)
+        $out = @()
+        foreach ($it in $Items) {{
+            if ($null -ne $it.PSObject.Properties['SubPath']) {{
+                $out += [PSCustomObject]@{{
+                    rule_id            = $it.RuleId
+                    requested_computer = $Comp
+                    computer           = $Comp
+                    hive               = '{("HKLM" if "hklm" in script_path.name else "HKCU")}'
+                    sid                = $null
+                    sub_path           = $it.SubPath
+                    value_name         = $it.ValueName
+                    property_type      = $it.PropertyType
+                    value              = $it.DisplayValue
+                    status             = 'success'
+                    error              = $null
+                }}
+            }} else {{
+                $out += [PSCustomObject]@{{
+                    rule_id            = $it.RuleId
+                    requested_computer = $Comp
+                    computer           = $Comp
+                    step_index         = [int]$it.StepIndex
+                    command            = $it.Command
+                    exit_code          = 0
+                    output             = 'ok'
+                    status             = 'success'
+                    error              = $null
+                }}
+            }}
+        }}
+        return $out
+    }}
+    return Microsoft.PowerShell.Core\Invoke-Command -ScriptBlock $boundProbe -ArgumentList $ArgumentList
+}}
+& '{script_path}' -UseStdin
+"""
+    proc = subprocess.run(
+        [
+            "powershell.exe",
+            "-NoLogo",
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-Command",
+            ps_harness,
+        ],
+        input=batch_payload,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    assert proc.returncode == 0, f"stderr={proc.stderr}\nstdout={proc.stdout}"
+    parsed = response_cls.model_validate_json(proc.stdout.strip())
+    assert parsed.ok is True
+    assert parsed.summary.total == 2
+    assert parsed.summary.succeeded == 2
+    assert len(parsed.results) == 2

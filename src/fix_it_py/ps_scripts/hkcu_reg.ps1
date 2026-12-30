@@ -477,7 +477,7 @@ try {
                 $session = New-PSSession -ComputerName $computer -SessionOption $so -ErrorAction Stop
                 $hostResults = Invoke-Command -Session $session `
                     -ScriptBlock $scriptBlock `
-                    -ArgumentList @(, $settingsForHost, $computer) `
+                    -ArgumentList @([object[]]$settingsForHost, [string]$computer) `
                     -ErrorAction Stop
             }
 
