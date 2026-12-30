@@ -1,10 +1,13 @@
-from ipaddress import IPv4Address
+from collections.abc import Sequence
+from ipaddress import IPv4Address, IPv4Network
 from pathlib import Path
+from typing import Literal
 
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, TypeAdapter
 
 from fix_it_py.modules.models import Severity
+from fix_it_py.modules.network_config import in_any_subnet, parse_ipv4_network
 
 
 class Finding(BaseModel):
@@ -21,7 +24,6 @@ class Finding(BaseModel):
     ip: IPv4Address
     netbios: str
     hostname: str
-    
 
 
 _FINDINGS = TypeAdapter(list[Finding])
@@ -89,7 +91,7 @@ class VulnEngine:
         self.findings: list[Finding] = load_findings(self.acas_export)
 
     def get_all(
-        self, 
+        self,
         severity: Severity | None = None,
         ip: IPv4Address | None = None,
         hostname: str | None = None,
@@ -97,33 +99,56 @@ class VulnEngine:
         stig_id: str | None = None,
         rule_id: str | None = None,
         stig_name: str | None = None,
+        plugin_id: int | None = None,
+        subnets: Sequence[str | IPv4Network] | None = None,
+        vpn_subnets: Sequence[str | IPv4Network] | None = None,
+        vpn_mode: Literal["all", "only", "exclude"] = "all",
     ) -> list[Finding]:
+        norm_hostname = hostname.split(".", 1)[0].upper() if hostname else None
+        norm_stig_id = stig_id.strip().upper() if stig_id else None
+        norm_rule_id = rule_id.strip().lower() if rule_id else None
+        norm_stig_name = stig_name.strip().lower() if stig_name else None
+        norm_rule_title = rule_title.strip().lower() if rule_title else None
 
-        if hostname:
-            hostname = hostname.split('.', 1)[0].upper()
-            
-        filters = {
-            k: v
-            for k, v in {
-                "severity": severity,
-                "ip": ip,
-                "hostname": hostname,
-                "rule_title": rule_title,
-                "stig_id": stig_id,
-                "rule_id": rule_id,
-                "stig_name": stig_name,
-            }.items()
-            if v is not None
-        }
+        parsed_subnets = [parse_ipv4_network(s) for s in subnets] if subnets else None
+        parsed_vpn = [parse_ipv4_network(s) for s in vpn_subnets] if vpn_subnets else []
 
-        if not filters:
-            return list(self.findings)
-        
-        return [
-            f for f in self.findings
-            if all(getattr(f, attr) == value for attr, value in filters.items())
-        ]
+        if vpn_mode in ("only", "exclude") and not parsed_vpn:
+            raise ValueError(
+                f"VPN filter mode '{vpn_mode}' requires at least one configured VPN subnet "
+                "(set `vpn_subnets` in config.kdl / fix-it.kdl or pass --vpn-subnet)."
+            )
 
-        # if severity is None:
-        #     return list(self.findings)
-        # return [f for f in self.findings if f.severity == severity]
+        out: list[Finding] = []
+        for f in self.findings:
+            if severity is not None and f.severity != severity:
+                continue
+            if ip is not None and f.ip != ip:
+                continue
+            if plugin_id is not None and f.plugin_id != plugin_id:
+                continue
+            if norm_hostname is not None and f.hostname.upper() != norm_hostname:
+                continue
+            if norm_stig_id is not None and f.stig_id.strip().upper() != norm_stig_id:
+                continue
+            if norm_rule_id is not None and f.rule_id.strip().lower() != norm_rule_id:
+                continue
+            if (
+                norm_stig_name is not None
+                and f.stig_name.strip().lower() != norm_stig_name
+            ):
+                continue
+            if (
+                norm_rule_title is not None
+                and f.rule_title.strip().lower() != norm_rule_title
+            ):
+                continue
+            if parsed_subnets is not None and not in_any_subnet(f.ip, parsed_subnets):
+                continue
+            if vpn_mode == "only" and not in_any_subnet(f.ip, parsed_vpn):
+                continue
+            if vpn_mode == "exclude" and in_any_subnet(f.ip, parsed_vpn):
+                continue
+            out.append(f)
+
+        return out

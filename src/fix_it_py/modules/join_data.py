@@ -4,6 +4,7 @@ from collections.abc import Iterable
 from pydantic import BaseModel, ConfigDict
 
 from fix_it_py.modules.excel_loader import Finding
+from fix_it_py.modules.models import FixType, RiskLevel
 from fix_it_py.modules.rules_loader import Rule, RuleEngine
 
 
@@ -50,4 +51,36 @@ def match_findings(findings: Iterable[Finding], engine: RuleEngine) -> MatchResu
             for rid, fs in grouped.items()
         ),
         unmatched=tuple(unmatched),
+    )
+
+
+def filter_match_result(
+    match: MatchResult,
+    *,
+    risk: RiskLevel | None = None,
+    fix_type: FixType | None = None,
+) -> MatchResult:
+    """Filter matched remediations by fix risk level and/or fix action type."""
+    if risk is None and fix_type is None:
+        return match
+
+    kept: list[Remediation] = []
+    excluded_findings: list[Finding] = list(match.unmatched)
+
+    for rem in match.remediations:
+        fix = rem.rule.fix
+        if risk is not None and fix.risk != risk.value:
+            excluded_findings.extend(rem.findings)
+            continue
+        if fix_type == FixType.registry and not fix.registry:
+            excluded_findings.extend(rem.findings)
+            continue
+        if fix_type == FixType.command and not fix.command:
+            excluded_findings.extend(rem.findings)
+            continue
+        kept.append(rem)
+
+    return MatchResult(
+        remediations=tuple(kept),
+        unmatched=tuple(excluded_findings),
     )

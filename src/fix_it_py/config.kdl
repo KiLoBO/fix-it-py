@@ -1,0 +1,14 @@
+// Network, VPN & execution configuration for fix-it-py.
+// Add one or more `subnet "<CIDR>"` entries inside `vpn_subnets` to highlight
+// VPN hosts in `findings` / `summary` / `plan` and enable `--vpn-only` / `--exclude-vpn`.
+// Adjust `execution` settings to control concurrent host remediation and per-host timeouts.
+// You can also place a `fix-it.kdl` file in your working directory or pass `--config` / `--vpn-subnet`.
+
+vpn_subnets {
+    subnet "164.251.128.0/17" label="Primary VPN"
+}
+
+execution {
+    max_workers 10
+    host_timeout 300
+}

@@ -320,10 +320,19 @@ def test_cli_summary_plan_and_fix_abort_or_confirm(
     ):
         fix_res = runner.invoke(
             app,
-            ["fix", str(sample_export_csv), "--rules", str(sample_rules_file), "--yes"],
+            [
+                "fix",
+                str(sample_export_csv),
+                "--rules",
+                str(sample_rules_file),
+                "--log-dir",
+                str(sample_export_csv.parent / "logs"),
+                "--yes",
+            ],
         )
 
     assert fix_res.exit_code == 0
     assert "REGISTRY RESULTS" in fix_res.stdout
     assert "COMMAND RESULTS" in fix_res.stdout
     assert "succeeded=2" in fix_res.stdout
+    assert "Audit JSON:" in fix_res.stdout

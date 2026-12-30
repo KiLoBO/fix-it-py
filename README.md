@@ -6,9 +6,13 @@ An ACAS export will be evaluated against bundled or a given rule set and finding
 
 *Current Capabilities:*
 - Registry or powershell command fix
+- Parallel host execution (`ThreadPoolExecutor`, default `10` concurrent hosts) with per-host timeout isolation and live progress callbacks
 - Multiple registry value or command fix for a single rule.
 - Use bundled or given KDL rules. (`Include` is available)
-- Filter findings to remediate
+- Filter findings to remediate (severity, risk, fix-type, STIG ID/name, rule ID/title, plugin ID, host/IP, CIDR subnet, VPN ranges)
+- Highlight VPN hosts (`[VPN]`) and target `--vpn-only` or `--exclude-vpn`
+- Automatic `./logs/` JSON + CSV remediation audit logs and ACAS-compatible `retry_*.csv` exports for unreachable/failed hosts
+- UI-agnostic backend service layer (`fix_it_py.modules.services`) shared between `cli.py` and the upcoming PySide6 desktop GUI
 - Plan, and summarize findings
 - Check KDL rule files for correct syntax and required data.
 - Scaffold a rules file with an ACAS export. Useful for setting up fresh rule files.
@@ -65,12 +69,36 @@ uv run fix-it-cli scaffold "C:\AdminTools\acas_export.csv" --stig-name IE_11_STI
 uv run fix-it-cli scaffold "C:\AdminTools\acas_export.csv" --stig-name Microsoft_Windows_11_STIG --out src\fix_it_py\rules\win11.kdl --force
 ```
 
+### Filtering, Parallel Execution, VPN Subnets, and Retry Logs
+Configure default VPN CIDR ranges and parallel worker limits in `src/fix_it_py/config.kdl` (or a `./fix-it.kdl` file in your working directory), or override them via `--vpn-subnet`, `--workers` (`-w`), and `--timeout`:
+```kdl
+vpn_subnets {
+    subnet "10.240.0.0/16" label="Primary VPN"
+}
+
+execution {
+    max_workers 10
+    host_timeout 300
+}
+```
+
+```powershell
+# Preview low-risk registry fixes for VPN hosts only:
+uv run fix-it-cli plan "C:\AdminTools\acas_export.csv" --vpn-subnet 10.240.0.0/16 --vpn-only --risk low --fix-type registry
+
+# Apply fixes across up to 16 hosts in parallel (writes JSON + CSV audit logs and retry_*.csv to .\logs\):
+uv run fix-it-cli fix "C:\AdminTools\acas_export.csv" --stig-id WN11-SO-000280 --workers 16
+
+# Re-run against any hosts that were offline/failed in an earlier run:
+uv run fix-it-cli fix .\logs\retry_20261230_140000.csv
+```
+
 # TODO/IDEAS
-- [ ] Emphasize VPN IP ranges
-- [ ] Parallel execution
-- [ ] Remediation audit log / exports + retry list
+- [x] Emphasize VPN IP ranges
+- [x] Parallel execution
+- [x] Remediation audit log / exports + retry list
 - [x] Remote command runner (for the CMD fixes)
-- [ ] More filters for the `fix` option
+- [x] More filters for the `fix` option
 - [x] Multi registry fix for single STIG control
 - [ ] Registry key removal/value deletion
 - [ ] *maybe* make changes in unloaded hives

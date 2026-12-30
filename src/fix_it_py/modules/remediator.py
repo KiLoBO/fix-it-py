@@ -2,14 +2,18 @@ import json
 import shutil
 import subprocess
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable, Sequence
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass, field
 from importlib.resources import files
 from pathlib import Path
+from threading import Event
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
 
 from fix_it_py.modules.join_data import Remediation
+from fix_it_py.modules.network_config import DEFAULT_HOST_TIMEOUT, DEFAULT_MAX_WORKERS
 
 RegistryStatus = Literal[
     "success", "failed", "unreachable", "connection_error", "skipped"
@@ -299,44 +303,375 @@ def run_remediations(
     remediations: Iterable[Remediation],
     *,
     powershell_exe: str | None = None,
-    timeout: int | None = 300,
+    timeout: int | None = DEFAULT_HOST_TIMEOUT,
+    max_workers: int = DEFAULT_MAX_WORKERS,
+    on_host_complete: Callable[["HostProgressEvent"], None] | None = None,
+    cancel_event: Event | None = None,
 ) -> RemediationRunResult:
-    """Execute all registry (HKCU and HKLM) and command remediations."""
+    """Execute registry (HKCU and HKLM) and command remediations concurrently across hosts."""
+    if max_workers < 1:
+        raise ValueError(f"max_workers must be >= 1, got {max_workers}")
+
     rem_list = list(remediations)
+    host_plans = _build_host_work_plans(rem_list)
+    if not host_plans:
+        return RemediationRunResult()
 
-    hkcu_payload = build_hive_payload(rem_list, "HKCU")
-    hklm_payload = build_hive_payload(rem_list, "HKLM")
-    cmd_payload = build_command_payload(rem_list)
+    total_hosts = len(host_plans)
+    effective_workers = min(max_workers, total_hosts)
 
-    hkcu_resp: RegistryScriptResponse | None = None
-    hklm_resp: RegistryScriptResponse | None = None
-    cmd_resp: CommandScriptResponse | None = None
+    hkcu_results: list[RegistryActionResult] = []
+    hklm_results: list[RegistryActionResult] = []
+    cmd_results: list[CommandActionResult] = []
+    completed_hosts = 0
 
-    if hkcu_payload["targets"]:
-        hkcu_resp = invoke_registry_script(
-            "HKCU",
-            hkcu_payload,
-            powershell_exe=powershell_exe,
-            timeout=timeout,
-        )
+    def _record_outcome(outcome: _HostExecutionOutcome) -> None:
+        nonlocal completed_hosts
+        completed_hosts += 1
+        hkcu_results.extend(outcome.hkcu)
+        hklm_results.extend(outcome.hklm)
+        cmd_results.extend(outcome.commands)
 
-    if hklm_payload["targets"]:
-        hklm_resp = invoke_registry_script(
-            "HKLM",
-            hklm_payload,
-            powershell_exe=powershell_exe,
-            timeout=timeout,
-        )
+        if on_host_complete is not None:
+            host_statuses = [
+                *(r.status for r in outcome.hkcu),
+                *(r.status for r in outcome.hklm),
+                *(r.status for r in outcome.commands),
+            ]
+            summary = _summarize_statuses(host_statuses)
+            on_host_complete(
+                HostProgressEvent(
+                    computer=outcome.computer,
+                    completed_hosts=completed_hosts,
+                    total_hosts=total_hosts,
+                    succeeded=summary.succeeded,
+                    failed=summary.failed,
+                    unreachable=summary.unreachable,
+                    skipped=summary.skipped,
+                )
+            )
 
-    if cmd_payload["targets"]:
-        cmd_resp = invoke_command_script(
-            cmd_payload,
-            powershell_exe=powershell_exe,
-            timeout=timeout,
-        )
+    if effective_workers == 1:
+        for plan in host_plans:
+            outcome = _execute_host_plan(
+                plan,
+                powershell_exe=powershell_exe,
+                timeout=timeout,
+                cancel_event=cancel_event,
+            )
+            _record_outcome(outcome)
+    else:
+        with ThreadPoolExecutor(max_workers=effective_workers) as executor:
+            futures = [
+                executor.submit(
+                    _execute_host_plan,
+                    plan,
+                    powershell_exe=powershell_exe,
+                    timeout=timeout,
+                    cancel_event=cancel_event,
+                )
+                for plan in host_plans
+            ]
+            for future in as_completed(futures):
+                _record_outcome(future.result())
+
+    host_order = {plan.computer: idx for idx, plan in enumerate(host_plans)}
+    hkcu_results.sort(key=lambda r: host_order.get(r.requested_computer, 0))
+    hklm_results.sort(key=lambda r: host_order.get(r.requested_computer, 0))
+    cmd_results.sort(key=lambda r: host_order.get(r.requested_computer, 0))
+
+    has_hkcu = any(plan.hkcu_settings for plan in host_plans)
+    has_hklm = any(plan.hklm_settings for plan in host_plans)
+    has_cmds = any(plan.commands for plan in host_plans)
 
     return RemediationRunResult(
-        hkcu=hkcu_resp,
-        hklm=hklm_resp,
-        commands=cmd_resp,
+        hkcu=_build_registry_response("HKCU", hkcu_results) if has_hkcu else None,
+        hklm=_build_registry_response("HKLM", hklm_results) if has_hklm else None,
+        commands=_build_command_response(cmd_results) if has_cmds else None,
+    )
+
+
+@dataclass(frozen=True)
+class HostProgressEvent:
+    """Progress snapshot emitted as each target host finishes remediation."""
+
+    computer: str
+    completed_hosts: int
+    total_hosts: int
+    succeeded: int
+    failed: int
+    unreachable: int
+    skipped: int
+
+
+@dataclass(frozen=True)
+class _HostWorkPlan:
+    computer: str
+    hkcu_settings: list[dict[str, Any]] = field(default_factory=list)
+    hklm_settings: list[dict[str, Any]] = field(default_factory=list)
+    commands: list[dict[str, Any]] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class _HostExecutionOutcome:
+    computer: str
+    hkcu: list[RegistryActionResult]
+    hklm: list[RegistryActionResult]
+    commands: list[CommandActionResult]
+
+
+def _build_host_work_plans(remediations: Sequence[Remediation]) -> list[_HostWorkPlan]:
+    hkcu_payload = build_hive_payload(remediations, "HKCU")
+    hklm_payload = build_hive_payload(remediations, "HKLM")
+    cmd_payload = build_command_payload(remediations)
+
+    hkcu_by_host = {
+        t["computers"][0]: list(t["settings"]) for t in hkcu_payload["targets"]
+    }
+    hklm_by_host = {
+        t["computers"][0]: list(t["settings"]) for t in hklm_payload["targets"]
+    }
+    cmd_by_host = {
+        t["computers"][0]: list(t["commands"]) for t in cmd_payload["targets"]
+    }
+
+    all_hosts = sorted(set(hkcu_by_host) | set(hklm_by_host) | set(cmd_by_host))
+    return [
+        _HostWorkPlan(
+            computer=host,
+            hkcu_settings=hkcu_by_host.get(host, []),
+            hklm_settings=hklm_by_host.get(host, []),
+            commands=cmd_by_host.get(host, []),
+        )
+        for host in all_hosts
+    ]
+
+
+def _fallback_registry_results(
+    computer: str,
+    hive: HiveName,
+    settings: Sequence[dict[str, Any]],
+    *,
+    status: RegistryStatus,
+    error: str,
+) -> list[RegistryActionResult]:
+    return [
+        RegistryActionResult(
+            rule_id=s.get("rule_id"),
+            requested_computer=computer,
+            computer=computer,
+            hive=hive,
+            sid=None,
+            sub_path=s["sub_path"],
+            value_name=s["value_name"],
+            property_type=s["property_type"],
+            value=s.get("value"),
+            status=status,
+            error=error,
+        )
+        for s in settings
+    ]
+
+
+def _fallback_command_results(
+    computer: str,
+    commands: Sequence[dict[str, Any]],
+    *,
+    status: RegistryStatus,
+    error: str,
+) -> list[CommandActionResult]:
+    return [
+        CommandActionResult(
+            rule_id=c.get("rule_id"),
+            requested_computer=computer,
+            computer=computer,
+            step_index=int(c["step_index"]),
+            command=c["cmd"],
+            exit_code=None,
+            output=None,
+            status=status,
+            error=error,
+        )
+        for c in commands
+    ]
+
+
+def _execute_host_plan(
+    plan: _HostWorkPlan,
+    *,
+    powershell_exe: str | None,
+    timeout: int | None,
+    cancel_event: Event | None,
+) -> _HostExecutionOutcome:
+    if cancel_event is not None and cancel_event.is_set():
+        cancel_msg = "Remediation cancelled before host execution started."
+        return _HostExecutionOutcome(
+            computer=plan.computer,
+            hkcu=_fallback_registry_results(
+                plan.computer,
+                "HKCU",
+                plan.hkcu_settings,
+                status="skipped",
+                error=cancel_msg,
+            ),
+            hklm=_fallback_registry_results(
+                plan.computer,
+                "HKLM",
+                plan.hklm_settings,
+                status="skipped",
+                error=cancel_msg,
+            ),
+            commands=_fallback_command_results(
+                plan.computer,
+                plan.commands,
+                status="skipped",
+                error=cancel_msg,
+            ),
+        )
+
+    hkcu_res: list[RegistryActionResult] = []
+    hklm_res: list[RegistryActionResult] = []
+    cmd_res: list[CommandActionResult] = []
+
+    if plan.hkcu_settings:
+        payload = {
+            "targets": [{"computers": [plan.computer], "settings": plan.hkcu_settings}]
+        }
+        try:
+            resp = invoke_registry_script(
+                "HKCU",
+                payload,
+                powershell_exe=powershell_exe,
+                timeout=timeout,
+            )
+            hkcu_res.extend(resp.results)
+        except subprocess.TimeoutExpired:
+            hkcu_res.extend(
+                _fallback_registry_results(
+                    plan.computer,
+                    "HKCU",
+                    plan.hkcu_settings,
+                    status="connection_error",
+                    error=f"HKCU script timed out after {timeout}s on '{plan.computer}'.",
+                )
+            )
+        except Exception as exc:  # noqa: BLE001
+            hkcu_res.extend(
+                _fallback_registry_results(
+                    plan.computer,
+                    "HKCU",
+                    plan.hkcu_settings,
+                    status="connection_error",
+                    error=str(exc),
+                )
+            )
+
+    if plan.hklm_settings:
+        payload = {
+            "targets": [{"computers": [plan.computer], "settings": plan.hklm_settings}]
+        }
+        try:
+            resp = invoke_registry_script(
+                "HKLM",
+                payload,
+                powershell_exe=powershell_exe,
+                timeout=timeout,
+            )
+            hklm_res.extend(resp.results)
+        except subprocess.TimeoutExpired:
+            hklm_res.extend(
+                _fallback_registry_results(
+                    plan.computer,
+                    "HKLM",
+                    plan.hklm_settings,
+                    status="connection_error",
+                    error=f"HKLM script timed out after {timeout}s on '{plan.computer}'.",
+                )
+            )
+        except Exception as exc:  # noqa: BLE001
+            hklm_res.extend(
+                _fallback_registry_results(
+                    plan.computer,
+                    "HKLM",
+                    plan.hklm_settings,
+                    status="connection_error",
+                    error=str(exc),
+                )
+            )
+
+    if plan.commands:
+        payload = {
+            "targets": [{"computers": [plan.computer], "commands": plan.commands}]
+        }
+        try:
+            cmd_resp = invoke_command_script(
+                payload,
+                powershell_exe=powershell_exe,
+                timeout=timeout,
+            )
+            cmd_res.extend(cmd_resp.results)
+        except subprocess.TimeoutExpired:
+            cmd_res.extend(
+                _fallback_command_results(
+                    plan.computer,
+                    plan.commands,
+                    status="connection_error",
+                    error=f"Command script timed out after {timeout}s on '{plan.computer}'.",
+                )
+            )
+        except Exception as exc:  # noqa: BLE001
+            cmd_res.extend(
+                _fallback_command_results(
+                    plan.computer,
+                    plan.commands,
+                    status="connection_error",
+                    error=str(exc),
+                )
+            )
+
+    return _HostExecutionOutcome(
+        computer=plan.computer,
+        hkcu=hkcu_res,
+        hklm=hklm_res,
+        commands=cmd_res,
+    )
+
+
+def _summarize_statuses(statuses: Sequence[RegistryStatus]) -> RegistryBatchSummary:
+    succeeded = sum(1 for s in statuses if s == "success")
+    failed = sum(1 for s in statuses if s in ("failed", "connection_error"))
+    unreachable = sum(1 for s in statuses if s == "unreachable")
+    skipped = sum(1 for s in statuses if s == "skipped")
+    return RegistryBatchSummary(
+        total=len(statuses),
+        succeeded=succeeded,
+        failed=failed,
+        unreachable=unreachable,
+        skipped=skipped,
+    )
+
+
+def _build_registry_response(
+    hive: HiveName,
+    results: list[RegistryActionResult],
+) -> RegistryScriptResponse:
+    summary = _summarize_statuses([r.status for r in results])
+    return RegistryScriptResponse(
+        hive=hive,
+        ok=(summary.failed == 0 and summary.unreachable == 0),
+        error=None,
+        summary=summary,
+        results=results,
+    )
+
+
+def _build_command_response(
+    results: list[CommandActionResult],
+) -> CommandScriptResponse:
+    summary = _summarize_statuses([r.status for r in results])
+    return CommandScriptResponse(
+        ok=(summary.failed == 0 and summary.unreachable == 0),
+        error=None,
+        summary=summary,
+        results=results,
     )
